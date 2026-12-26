@@ -29,39 +29,11 @@
       "posterFile": "starminator.png"
     }
   ],
-  "problems": [
-    {
-      "kind": "product-gone",
-      "severity": "unpublished",
-      "repo": "libcoadd",
-      "release": null,
-      "file": null,
-      "field": null,
-      "message": "product libcoadd: published by the last deployment (zUrp-SoftWorks/.github, zurp-o-matic/snapshot.json), not in this catalog — no member repository holds it any more (removed, renamed, made private, or its sheet deleted)"
-    },
-    {
-      "kind": "product-gone",
-      "severity": "unpublished",
-      "repo": "starust",
-      "release": null,
-      "file": null,
-      "field": null,
-      "message": "product starust: published by the last deployment (zUrp-SoftWorks/.github, zurp-o-matic/snapshot.json), not in this catalog — no member repository holds it any more (removed, renamed, made private, or its sheet deleted)"
-    },
-    {
-      "kind": "product-gone",
-      "severity": "unpublished",
-      "repo": "zurp-o-matic",
-      "release": null,
-      "file": null,
-      "field": null,
-      "message": "product zurp-o-matic: published by the last deployment (zUrp-SoftWorks/.github, zurp-o-matic/snapshot.json), not in this catalog — no member repository holds it any more (removed, renamed, made private, or its sheet deleted)"
-    }
-  ],
+  "problems": [],
   "comparison": {
     "repo": "zUrp-SoftWorks/.github",
     "file": "zurp-o-matic/snapshot.json",
     "state": "compared",
-    "products": 3
+    "products": 1
   }
 }
