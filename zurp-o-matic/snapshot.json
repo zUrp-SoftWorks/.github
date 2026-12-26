@@ -14,8 +14,8 @@
       "category": "Live astronomical imaging",
       "reference": "SW-001",
       "posterAlt": {
-        "en": "Retro “STARMINATOR” software box by zUrp SoftWorks, illustrated with a red nebula and a vintage computer, standing on a desk",
-        "fr": "Boîte de logiciel rétro « STARMINATOR » de zUrp SoftWorks, illustrée d'une nébuleuse rouge et d'un ordinateur ancien, posée sur un bureau"
+        "en": "Retro “STARMINATOR” software box by zUrp SoftWorks, with worn edges, illustrated with a red nebula and a vintage computer",
+        "fr": "Boîte de logiciel rétro « STARMINATOR » de zUrp SoftWorks, aux bords usés, illustrée d'une nébuleuse rouge et d'un ordinateur ancien"
       },
       "repo": "https://github.com/zUrp-SoftWorks/starminator",
       "release": null,
@@ -25,8 +25,8 @@
         "LICENSE-HARDWARE": null
       },
       "manual": null,
-      "posterPath": "9_Assets/couverture-starminator.png",
-      "posterFile": "starminator.png"
+      "posterPath": "9_Assets/boite-starminator.webp",
+      "posterFile": "starminator.webp"
     }
   ],
   "problems": [],
