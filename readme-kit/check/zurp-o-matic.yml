@@ -5,10 +5,10 @@
 # naming it. Paths of the `files` section are relative to this file's folder (the site's root).
 
 # The GitHub organisation whose public repositories are its members (the products).
-org: zUrp-Embedded
+org: zUrp-SoftWorks
 
 # The site's absolute URL (Astro's `site`, astro.config.mjs; the URLs of the README kit).
-site: https://zurp-embedded.github.io
+site: https://zurp-softworks.github.io
 
 # The slugs no product may have: the folders of the site's own pages and files (a product's page is
 # /<slug>/). A member repository whose slug is one of them is skipped, the report says why.
@@ -20,7 +20,7 @@ reservedSlugs: [brand]
 orgReadmeRepo: .github
 
 # The strict mode: true, and a build whose read of the catalog leaves something out (a product
-# skipped, a release ignored, a part of a manual, a datum of the « Bureau of Measures » left out by
+# skipped, a release ignored, a part of a manual, an optional datum of a sheet left out by
 # the site's interpretation…) fails, listing them: nothing is published. false (also when the key is
 # left out): the site publishes what it discovers, and the catalog report says what was left out.
 strict: false
@@ -38,7 +38,7 @@ members:
 # out of them after the others, a status out of them by its value, as written.
 vocabulary:
   # The sections of the catalog, in display order (content/catalog.yml `sections`).
-  sections: [libraries, tools, future]
+  sections: [software]
   # The statuses a sheet may declare (content/catalog.yml `statuses`).
   statuses: [wip, future, released]
   # The tabs a manual may have, in their order (content/site.yml `product.manual.tabs`): for the
@@ -46,10 +46,10 @@ vocabulary:
   manualTabs: [overview, assembly, setup, usage]
 
 # How the README kit groups the organisation README: the released products in a list of their own,
-# the products of the « future » section on their own.
+# the others by section. No `futureSection`: it would name a section of the vocabulary to list on its
+# own, and there is none for the products to come — their status, `future`, says it.
 readmeKit:
   releasedStatus: released
-  futureSection: future
 
 # The fields of a member's sheet that are this organisation's own, in the order of a product. The
 # engine's own fields (name, section, status, poster; kinds, custom, url, docs, the natures of a
@@ -61,23 +61,22 @@ readmeKit:
 # the catalog report says it (`sheet-field-missing`); a field ill-formed, expected or not, is left
 # out, and said.
 #
-# Two fields of the organisation are expected, `tagline` and `category`: the tile's line and the
-# CLASS box of the page, the two pieces of the theme's common baseline every product fills (decided
+# Two fields of the organisation are expected, `tagline` and `category`: the line of the product and
+# what kind of software it is, the two pieces of the theme's common baseline every product fills (decided
 # with that baseline, ticket #58). A sheet without one is published without it, and the catalog
 # report says it (`sheet-field-missing`), as the check of a member does in its CI, as a warning;
 # `strict: false`, it never fails the build. Every other field of the organisation is optional (the
 # human's decision, 2026-12-03: the site dresses what the members write, it does not choose what
 # shows, and a product never leaves the site for a field the page can do without — which still
 # holds for the two expected ones): only the engine's required fields keep a product out. A page, a
-# tile, a social card and a row of the projects table show the fields a sheet writes and nothing in
-# place of one it does not — no tagline, no CLASS line, no slogan line; a poster without `posterAlt`
-# takes the product's name as its alt text; the page's meta description falls back to the site's.
+# shelf label, a social card and a row of the projects table show the fields a sheet writes and nothing
+# in place of one it does not — no tagline, no category, no slogan, no reference; a poster without `posterAlt`
+# is named by the product's name; the page's meta description falls back to the site's.
 # The optional ones stay declared, so that a member's sheet that writes them gets no notice of a
 # field ignored.
 #
-# The three data of the « Bureau of Measures » — `measurements`, `fileStatus`, `installCommand` —
-# are `opaque`: the engine passes them on as the sheet writes them, and checks nothing of them, not
-# even their first level. The site's interpretation judges them (src/lib/sheet-data.mjs, through
+# Three optional data of a sheet — `measurements`, `fileStatus`, `installCommand` — are `opaque`: the
+# engine passes them on as the sheet writes them, and checks nothing of them, not even their first level. The site's interpretation judges them (src/lib/sheet-data.mjs, through
 # src/lib/interpretation.mjs): a datum that is wrong is left out alone, reported, and never
 # skips its product. Declared `text`, a wrong install command would be left out by the engine,
 # never judged by the site.
@@ -87,6 +86,8 @@ sheetFields:
   category: { type: text }
   description: { type: list, items: { type: text }, optional: true }
   basedOn: { type: text, optional: true }
+  # The catalogue reference of the shelf label: `SW-` then three digits.
+  reference: { type: text, pattern: '^SW-[0-9]{3}$', means: 'a catalogue reference such as SW-001', optional: true }
   posterAlt: { type: text, optional: true }
   # The page no longer shows it; every sheet of the organisation still writes it.
   accent: { type: text, pattern: '^#[0-9a-fA-F]{6}$', means: 'a #rrggbb colour', optional: true }
@@ -133,7 +134,7 @@ files:
   # The site as built: every URL of the site the README kit cites must be a file of it
   # (zurp-o-matic/kit-urls.mjs, after the build and the kit).
   dist: dist
-  # The site's interpretation of what the engine reads: the three data of the « Bureau of
-  # Measures », what a product installs, its hardware licence, the norm of its manual, the values the
+  # The site's interpretation of what the engine reads: the optional data of a
+  # sheet, what a product installs, its hardware licence, the norm of its manual, the values the
   # README kit's guide shows. The one module of the site the engine imports.
   interpretation: src/lib/interpretation.mjs

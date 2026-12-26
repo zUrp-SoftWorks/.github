@@ -1,5 +1,5 @@
-# The sheet of a project of zUrp-Embedded — readme-kit/9_Assets/zurp.yml.example of zUrp-Embedded/.github, regenerated at each
-# deployment of the site of zUrp-Embedded (https://zurp-embedded.github.io/) from its configuration.
+# The sheet of a project of zUrp-SoftWorks — readme-kit/9_Assets/zurp.yml.example of zUrp-SoftWorks/.github, regenerated at each
+# deployment of the site of zUrp-SoftWorks (https://zurp-softworks.github.io/) from its configuration.
 #
 # Copy it ONCE to 9_Assets/zurp.yml in the repository of the project, then fill it: that file is
 # the sheet the site reads, never this one.
@@ -9,12 +9,12 @@
 # one is, it publishes the project without it. Its report — and the check of a member in the CI of
 # the project — names each field to fill. An optional field is commented out:
 # uncomment it to write it. A field that is not below is ignored, and said. The guide of the members,
-# readme-kit/README.md of zUrp-Embedded/.github, says the whole contract.
+# readme-kit/README.md of zUrp-SoftWorks/.github, says the whole contract.
 
 # name — required; text.
 name:
 
-# section — required; text: one of `libraries`, `tools`, `future`.
+# section — required; text: one of `software`.
 section:
 
 # status — required; text: one of `wip`, `future`, `released`.
@@ -50,17 +50,20 @@ category:
 # basedOn — optional; text.
 # basedOn:
 
+# reference — optional; text: a catalogue reference such as SW-001 — it matches the regular expression `^SW-[0-9]{3}$`.
+# reference:
+
 # posterAlt — optional; text.
 # posterAlt:
 
 # accent — optional; text: a #rrggbb colour — it matches the regular expression `^#[0-9a-fA-F]{6}$`.
 # accent:
 
-# measurements — optional; opaque: any YAML value, of the form the documentation of zUrp-Embedded gives.
+# measurements — optional; opaque: any YAML value, of the form the documentation of zUrp-SoftWorks gives.
 # measurements:
 
-# fileStatus — optional; opaque: any YAML value, of the form the documentation of zUrp-Embedded gives.
+# fileStatus — optional; opaque: any YAML value, of the form the documentation of zUrp-SoftWorks gives.
 # fileStatus:
 
-# installCommand — optional; opaque: any YAML value, of the form the documentation of zUrp-Embedded gives.
+# installCommand — optional; opaque: any YAML value, of the form the documentation of zUrp-SoftWorks gives.
 # installCommand:

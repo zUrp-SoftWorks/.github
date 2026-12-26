@@ -1,8 +1,8 @@
-# .github/workflows/zurp-site.yml — copied as is from readme-kit/zurp-site.yml of zUrp-Embedded/.github:
+# .github/workflows/zurp-site.yml — copied as is from readme-kit/zurp-site.yml of zUrp-SoftWorks/.github:
 # do not edit it, the build of the site compares it with that file and reports a difference.
 #
-# Signals the site of zUrp-Embedded that this repository changed: the site reads it again (its sheet, its
-# releases, its files) and deploys itself — https://zurp-embedded.github.io/
+# Signals the site of zUrp-SoftWorks that this repository changed: the site reads it again (its sheet, its
+# releases, its files) and deploys itself — https://zurp-softworks.github.io/
 name: Signal the site
 
 on:
@@ -33,4 +33,4 @@ jobs:
       - name: Signal the site (zurp-catalog)
         env:
           GH_TOKEN: ${{ secrets.ZURP_SITE_DISPATCH }}
-        run: gh api repos/zUrp-Embedded/zurp-embedded.github.io/dispatches -f event_type=zurp-catalog
+        run: gh api repos/zUrp-SoftWorks/zurp-softworks.github.io/dispatches -f event_type=zurp-catalog
