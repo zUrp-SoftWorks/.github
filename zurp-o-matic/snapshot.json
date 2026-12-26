@@ -10,6 +10,9 @@
       "name": "Starminator",
       "section": "software",
       "status": "wip",
+      "kinds": [
+        "software"
+      ],
       "tagline": "I'll be stack.",
       "category": "Live astronomical imaging",
       "reference": "SW-001",
