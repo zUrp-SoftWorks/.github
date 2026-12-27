@@ -5,7 +5,7 @@
 
 # zUrp SoftWorks
 
-*All features. No business model.*
+*Our pain. Your gain.*
 
 ![status](https://img.shields.io/badge/status-work_in_progress-orange)
 ![license](https://img.shields.io/badge/license-GPL--3.0-blue)
