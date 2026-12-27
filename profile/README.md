@@ -18,7 +18,7 @@
 
 ## 👋 Hi here
 
-Professional software for the personal computer.
+All features. No business model.
 
 ## 🚀 Projects
 
