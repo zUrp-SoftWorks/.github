@@ -42,8 +42,7 @@ Un nouveau projet de l'organisation commence par ce dossier. Chaque fichier ci-d
    s'écrit. Un champ facultatif absent ne retire que lui-même : la page du projet, sa boîte en rayon, sa carte d'aperçu et sa
    ligne du README de l'organisation montrent ce que la fiche écrit, et rien à la place du reste.
    Le site ne lit jamais le fichier `.example`. Pose ensuite l'affiche que la fiche nomme, si elle en nomme une
-   (§ 2, « L'affiche, facultative »), de même la face avant de la boîte (§ 2, « La face avant,
-   facultative »), et déclare les natures du projet (§ 5, « Les natures du
+   (§ 2, « L'affiche, facultative »), et déclare les natures du projet (§ 5, « Les natures du
    projet »).
 2. **Son README.** [`member-readme.md`](member-readme.md) (ce dossier) est le **squelette de
    README** : un README presque vide, en anglais, dont les commentaires disent où coller le bloc
@@ -67,7 +66,8 @@ publié, et dit :
   vide, un texte hors de sa forme, une liste vide, une adresse qui n'est pas `https://`) : le
   produit est publié sans lui ;
 - **un champ que la fiche ne connaît pas est ignoré** (une faute de frappe, un champ d'une autre
-  organisation, un champ que le site déduit) : le produit est publié sans lui ;
+  organisation, un champ que le site déduit) : le produit est publié sans lui. Un champ qui manque à
+  la fiche se demande (« Demander un élément nouveau », plus bas) ;
 - **une section ou un statut écrit hors du vocabulaire est publié tel qu'écrit**, jamais remplacé
   par une autre valeur : un `status:` qui n'est aucun de
   `wip`, `future`, `released`, une `section:` qui n'est aucune de
@@ -75,13 +75,41 @@ publié, et dit :
   les valeurs connues : une telle section a son étagère sur l'accueil, titrée par sa valeur, après
   celles du catalogue (plusieurs entre elles par leur nom) ; un tel statut est dit par sa valeur
   sur son porte-étiquette et dans son badge de statut, gris. Le contrôle en CI du
-  dépôt l'écrit en avertissement, et passe. Une faute de frappe se corrige dans la fiche ; une section ou un statut que le projet veut se demande aux mainteneurs
-  du site, qui l'ajoutent au vocabulaire ou répondent. Une section ou un statut absent, ou qui
-  n'est pas un texte, laisse toujours le projet hors du catalogue.
+  dépôt l'écrit en avertissement, et passe. Une faute de frappe se corrige dans la fiche ; une
+  section ou un statut qui manque au vocabulaire se demande (« Demander un élément nouveau », plus
+  bas). Une section ou un statut absent, ou qui n'est pas un texte, laisse toujours le projet hors du
+  catalogue.
 
 Chaque cas est nommé, avec son champ, par le rapport du build du site (résumé du job `build` de son
 déploiement, onglet **Actions**) et par le contrôle en CI du dépôt (§ 5, « Le contrôle en CI ») : en
 erreur ce qui laisse le projet hors du catalogue, en avertissement le reste.
+
+## Demander un élément nouveau
+
+Il te manque une section du catalogue, un onglet du manuel ou un champ de la fiche ? C'est une
+**demande de forme** : signale-le aux mainteneurs du site, en disant à quoi il servirait. La règle est
+la même pour les trois. L'élément est ajouté s'il remplit ces quatre conditions :
+
+1. **Il n'existe pas déjà sous un autre nom.** Sinon, la réponse est « utilise X ».
+2. **Son nom est général** : il peut servir à d'autres produits que celui qui le demande.
+3. **Il a ses titres en anglais et en français.**
+4. **Sa place est fixée une fois pour toutes**, la même partout.
+
+**Qui répond.** Les mainteneurs du site jugent une demande de forme. Une **demande de fond** (un
+nouveau statut, le rangement d'un produit) va à l'humain, comme la contestation d'une réponse.
+
+**En attendant la réponse**, le produit reste publié, dans tous ces cas :
+
+- **une section ou un statut hors du vocabulaire** est publié tel qu'écrit, avec un avis ;
+- **un champ inconnu** est ignoré, avec un avis ;
+- **un onglet inconnu** n'est pas publié, avec un avis ; le reste du manuel l'est.
+
+L'avis est dans le rapport du build du site. Le contrôle en CI du dépôt le donne aussi, sauf pour un
+onglet : il lit le manuel comme le moteur, pas comme le site (§ 5, « Les natures du projet »).
+
+**Où la norme est écrite.** Elle a une seule source, en deux parties : `zurp-o-matic.yml` (dépôt du
+site) pour ce que la machine vérifie, ce guide pour le reste. Entre ce guide et un autre document, ce
+guide gagne.
 
 ## 1. README de l'organisation
 
@@ -94,9 +122,8 @@ jeton : expiré, pas encore approuvé par l'organisation, ou branche protégée 
 site, lui, est déjà déployé à ce moment-là.
 
 **Où mènent les liens.** Dans la liste des projets, la miniature et le nom mènent tous deux à la page
-du produit sur le site (`https://zurp-softworks.github.io/<produit>/`). La miniature est l'image du produit
-sur l'accueil du site : sa face avant, sinon son affiche (§ 2) ; un produit sans affiche n'en a pas. Le petit
-badge **GitHub** placé en fin de ligne (après
+du produit sur le site (`https://zurp-softworks.github.io/<produit>/`). La miniature est l'affiche du produit (§ 2) ; un
+produit sans affiche n'en a pas. Le petit badge **GitHub** placé en fin de ligne (après
 l'accroche, quand le produit en a une), et lui seul, mène au dépôt du produit. Dans une section, le produit dont la release
 est la plus récente vient en tête ; les produits sans release suivent, par ordre alphabétique.
 
@@ -127,59 +154,22 @@ Dans l'ordre :
 
 Un dépôt sans `LICENSE`, ou sans `LICENSE-HARDWARE`, n'affiche rien à la place du badge
 correspondant : l'image existe, vide. Le badge apparaît au build du site qui suit l'arrivée du
-fichier, sans toucher au README. Sur le site, le porte-étiquette du produit dit la licence
-logicielle, et sa page la licence matérielle, chacune seulement quand le dépôt la déclare.
+fichier, sans toucher au README. Sur le site, le porte-étiquette du produit montre la licence
+du fichier `LICENSE`, et `NONE` sans elle ; sa page dit la licence matérielle, seulement quand le
+dépôt la déclare.
 
 GitHub met en cache les images des README : après un build, un badge peut montrer l'ancienne valeur
 pendant quelques minutes.
 
 **L'affiche, facultative.** La fiche d'un produit peut nommer son affiche (`poster:` de
-`9_Assets/zurp.yml`) : la **boîte du logiciel**, que le site pose en haut de la page
-du produit, sur sa carte d'aperçu et, si la fiche ne nomme pas de face avant (ci-dessous), sur les
-étagères de l'accueil. Elle peut être carrée ou en hauteur : le site la montre
+`9_Assets/zurp.yml`) : la **boîte du logiciel**, que le site pose sur ses rayons, en haut de la page
+du produit et sur sa carte d'aperçu. Elle peut être carrée ou en hauteur : le site la montre
 entière, dans ses proportions, jamais rognée. Un produit sans affiche — la fiche n'en nomme pas, ou
 le fichier qu'elle nomme est absent, hors de `9_Assets/`, d'un format refusé ou illisible — **est
 publié quand même** : le site dessine à sa place une **boîte provisoire** à son nom, aux mêmes
 endroits ; l'en-tête de son README n'en montre aucune (plus haut). Rien n'est à copier dans le dépôt
 en attendant. Le rapport du build du site et le contrôle en CI le signalent, en avertissement. Le jour
 où le dépôt pose son affiche et la nomme, elle remplace la boîte provisoire au build suivant.
-
-**La face avant, facultative.** La fiche peut nommer une seconde image, `front` : la **face avant de la
-boîte**, vue droit devant, sans perspective. Les grandes étagères de l'accueil, où une boîte en
-perspective passe mal, la montrent à la place de l'affiche.
-
-```yaml
-poster: basilisk.webp             # la boîte en perspective : la page du produit
-posterAlt: The Basilisk box, seen from its left side.
-front: basilisk-front.webp        # la face avant seule : l'accueil
-frontAlt:                         # facultatif, écrit une fois ou par langue
-  en: Front of the Basilisk box, a steel serpent under the name in ivory capitals.
-  fr: Face avant de la boîte de Basilisk, un serpent d'acier sous le nom en capitales ivoire.
-```
-
-- **`front`** est un fichier de `9_Assets/`, en PNG, JPEG, WebP ou AVIF, écrit une fois, le même pour
-  toutes les langues. Comme l'affiche, le site la montre entière, dans ses proportions, et la pose sur
-  la tablette par le bas de ce qu'on en voit : un fond transparent convient, une marge sous la boîte ne
-  la fait pas flotter.
-- **`frontAlt`** est son texte alternatif, ce que lit un lecteur d'écran : il décrit la face, pas
-  l'affiche. Sans lui, le site dit « The box of … », au nom du produit, jamais `posterAlt`.
-
-| où | l'image montrée |
-|---|---|
-| l'accueil : le produit mis en avant et le catalogue | la face avant, sinon l'affiche, sinon la boîte provisoire |
-| la liste des produits du README de l'organisation | la face avant, sinon l'affiche ; aucune pour un produit sans affiche, même s'il a une face |
-| la page du produit, sa carte d'aperçu | l'affiche, sinon la boîte provisoire |
-| l'en-tête du README du produit | l'affiche, sinon aucune |
-
-**Sans face avant, rien ne change** : l'accueil montre l'affiche, sinon la boîte provisoire. Il en va
-de même quand la face ne peut pas servir, et le produit est publié :
-
-- une valeur mal formée (un autre format, un chemin hors de `9_Assets/`) est retirée comme tout champ
-  mal formé, dite par le rapport du build et par le contrôle en CI ; un `front` écrit par langue l'est
-  aussi, dit par le rapport du build seulement ;
-- un fichier absent du dépôt, ou illisible, n'est dit que par le **journal du build du site** (étape
-  « Build site » de son déploiement), qui nomme le dépôt et le champ : ni le rapport du build ni le
-  contrôle en CI ne regardent ce fichier. Après avoir ajouté ta face, vérifie l'accueil.
 
 **Un bloc collé avant cette version** (affiche et badge de statut seulement, ou avec l'ancien badge
 de licence de GitHub, `![licence](https://img.shields.io/github/license/…)`) : **recolle-le une
@@ -348,7 +338,7 @@ fichier de plus de 100 Mo.
 | `6_Driver/` | drivers (INDI, ASCOM…) | Les drivers. |
 | `7_Docs/` | documentation du projet : protocole, notes de conception | La documentation du projet ; le README racine reste la porte d'entrée. |
 | `8_References/` | documents de référence externes (normes, projets amont) | Ce que le projet consulte, pas ce qu'il produit. |
-| `9_Assets/` | images des README et de la doc ; vitrine du site (`zurp.yml` et, s'il en a, l'affiche et la face avant : § 2) ; manuel du produit, publié par le site (`manual/`, § 7) | Les ressources pour l'extérieur, et la vitrine lue par le site. |
+| `9_Assets/` | images des README et de la doc ; vitrine du site (`zurp.yml` et, s'il en a une, l'affiche : § 2) ; manuel du produit, publié par le site (`manual/`, § 7) | Les ressources pour l'extérieur, et la vitrine lue par le site. |
 
 Hors de cette arborescence, chaque dépôt produit porte ce que donne ce kit pour ses workflows, posé
 une fois et jamais retouché : le workflow de signal, `.github/workflows/zurp-site.yml` (plus bas, « Le
@@ -457,16 +447,6 @@ Ce qu'en font le build du site et le contrôle en CI (plus bas, « Le contrôle 
 son exigence même quand son nom n'est pas un onglet du site (§ 7) : le site ne la publie pas, et son
 build la signale.
 
-### La référence de catalogue (`reference`)
-
-La fiche peut porter la référence du produit au catalogue, un champ **facultatif** : `SW-` puis trois
-chiffres, comme `SW-001`. Le porte-étiquette du produit la dit ; sans elle, il n'en dit aucune. Écrite
-autrement, elle est retirée comme tout champ mal formé, et signalée.
-
-```yaml
-reference: SW-001
-```
-
 ### Les données facultatives de la fiche (`9_Assets/zurp.yml`)
 
 La fiche d'un produit peut porter, en plus de ses champs habituels, trois données **facultatives**
@@ -547,10 +527,9 @@ nomme, avec le dépôt et le champ. Le reste de la fiche est publié.
 ### Une fiche en plusieurs langues
 
 Chaque champ de la fiche propre à l'organisation — `tagline`, `slogan`, `category`, `description`,
-`basedOn`, `posterAlt`, `frontAlt`, et les trois données ci-dessus — s'écrit une fois, ou **une fois par
+`basedOn`, `posterAlt`, et les trois données ci-dessus — s'écrit une fois, ou **une fois par
 langue** : sous le champ, une ligne par langue, son étiquette de langue (`en`, `fr`, `pt-BR`…) puis
-sa valeur. Les champs du moteur (`name`, `section`, `status`, `poster`) s'écrivent une fois, et `front`, un
-nom de fichier, aussi.
+sa valeur. Les champs du moteur (`name`, `section`, `status`, `poster`) s'écrivent une fois.
 
 ```yaml
 tagline:
@@ -846,13 +825,9 @@ fait un.
 
 Un dépôt qui a besoin d'une page de manuel que le site n'affiche pas — un onglet absent du
 vocabulaire — ne l'invente pas : il le signale aux mainteneurs du site, en disant
-ce que la page porterait. Les mainteneurs du site ajoutent ce qu'il faut : un onglet entre au
-vocabulaire s'il n'existe pas déjà sous un autre nom, et s'il peut servir à d'autres produits que
-celui qui le demande. L'onglet sert alors à tous les produits, avec le même titre sur toutes les
-pages : le projet écrit son fichier, et le site le publie au build suivant.
-
-Tant que l'onglet n'existe pas, son fichier est signalé au build et n'est pas publié : le reste
-du manuel l'est.
+ce que la page porterait. Les conditions pour qu'il soit ajouté, et ce que devient son fichier en
+attendant, sont dans « Demander un élément nouveau » (avant le § 1). Une fois l'onglet au vocabulaire,
+le projet écrit son fichier, et le site le publie au build suivant.
 
 ### Ce que le site signale
 

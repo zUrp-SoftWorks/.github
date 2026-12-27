@@ -15,7 +15,6 @@
       ],
       "tagline": "I'll be stack.",
       "category": "Live astronomical imaging",
-      "reference": "SW-001",
       "posterAlt": {
         "en": "Retro “STARMINATOR” software box by zUrp SoftWorks, with worn edges, illustrated with a red nebula and a vintage computer",
         "fr": "Boîte de logiciel rétro « STARMINATOR » de zUrp SoftWorks, aux bords usés, illustrée d'une nébuleuse rouge et d'un ordinateur ancien"
@@ -32,7 +31,17 @@
       "posterFile": "starminator.webp"
     }
   ],
-  "problems": [],
+  "problems": [
+    {
+      "kind": "sheet-field-ignored",
+      "severity": "notice",
+      "repo": "starminator",
+      "release": null,
+      "file": "9_Assets/zurp.yml",
+      "field": "reference",
+      "message": "repository starminator (9_Assets/zurp.yml): field `reference`: unknown field — ignored, the product is published without it"
+    }
+  ],
   "comparison": {
     "repo": "zUrp-SoftWorks/.github",
     "file": "zurp-o-matic/snapshot.json",

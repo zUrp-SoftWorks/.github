@@ -50,17 +50,8 @@ category:
 # basedOn — optional; text.
 # basedOn:
 
-# reference — optional; text: a catalogue reference such as SW-001 — it matches the regular expression `^SW-[0-9]{3}$`.
-# reference:
-
 # posterAlt — optional; text.
 # posterAlt:
-
-# front — optional; text: a PNG, JPEG, WebP or AVIF file of 9_Assets/ (no leading /, no ..) — it matches the regular expression `^(?!(?:.*/)?\.{0,2}(?:/|$)).+\.(?:[pP][nN][gG]|[jJ][pP][eE]?[gG]|[wW][eE][bB][pP]|[aA][vV][iI][fF])$`.
-# front:
-
-# frontAlt — optional; text.
-# frontAlt:
 
 # accent — optional; text: a #rrggbb colour — it matches the regular expression `^#[0-9a-fA-F]{6}$`.
 # accent:
