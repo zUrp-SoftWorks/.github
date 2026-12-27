@@ -70,8 +70,8 @@ readmeKit:
 # shows, and a product never leaves the site for a field the page can do without — which still
 # holds for the two expected ones): only the engine's required fields keep a product out. A page, a
 # shelf label, a social card and a row of the projects table show the fields a sheet writes and nothing
-# in place of one it does not — no tagline, no category, no slogan, no reference; a poster without `posterAlt`
-# is named by the product's name; the page's meta description falls back to the site's.
+# in place of one it does not — no tagline, no category, no slogan, no reference; a poster without `posterAlt`,
+# a front without `frontAlt`, is named by the product's name; the page's meta description falls back to the site's.
 # The optional ones stay declared, so that a member's sheet that writes them gets no notice of a
 # field ignored.
 #
@@ -89,6 +89,12 @@ sheetFields:
   # The catalogue reference of the shelf label: `SW-` then three digits.
   reference: { type: text, pattern: '^SW-[0-9]{3}$', means: 'a catalogue reference such as SW-001', optional: true }
   posterAlt: { type: text, optional: true }
+  # The front face of the box, seen straight on: the image the shelves of the home page show in place of
+  # the poster, which stays the one of the product's page, of its card and of its README. The site reads
+  # the file itself, as the engine reads a poster (src/lib/fronts.mjs); `frontAlt` is its alt text.
+  # `pattern`: a path inside the folder of the assets, as a poster's.
+  front: { type: text, pattern: '^(?!(?:.*/)?\.{0,2}(?:/|$)).+\.(?:[pP][nN][gG]|[jJ][pP][eE]?[gG]|[wW][eE][bB][pP]|[aA][vV][iI][fF])$', means: 'a PNG, JPEG, WebP or AVIF file of 9_Assets/ (no leading /, no ..)', optional: true }
+  frontAlt: { type: text, optional: true }
   # The page no longer shows it; every sheet of the organisation still writes it.
   accent: { type: text, pattern: '^#[0-9a-fA-F]{6}$', means: 'a #rrggbb colour', optional: true }
   measurements: { type: opaque, optional: true }
