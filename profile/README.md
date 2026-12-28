@@ -18,7 +18,7 @@
 
 ## 👋 Hi here
 
-All features. No business model.
+Rewritten from scratch. Again.
 
 ## 🚀 Projects
 
