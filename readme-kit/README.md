@@ -798,7 +798,9 @@ de chacun sont servies.
 - **Les liens** : un lien vers un autre fichier du manuel (`[Setup](setup.en.md)`) mène au bloc de
   son onglet, sur la même page ; un lien relatif vers un autre fichier du dépôt
   (`[schéma](../../1_Board/…pdf)`, relatif au fichier `.md`), ou vers un fichier du manuel que la
-  page ne montre pas, mène à ce fichier sur GitHub ; un lien absolu (`https://…`) est inchangé.
+  page ne montre pas, mène à ce fichier sur GitHub ; un lien absolu (`https://…`) est inchangé. Un lien
+  vers une section du même fichier (`[Installer](#installer)`) mène à son titre, comme sur GitHub (voir
+  « Les ancres »).
 
 ### Les images
 
@@ -821,6 +823,12 @@ mesure) et `#status`. Un produit qui a
 quelque chose à installer (§ 6) n'a pas de bloc Setup pour autant : seul un fichier `setup.*.md` en
 fait un.
 
+Dans un fichier, l'ancre d'un titre est celle que GitHub lui donne : en minuscules, accents gardés,
+ponctuation retirée, un tiret par espace (`## Étape 2 : régler` → `#étape-2--régler`), `-1`, `-2`… à la suite
+pour un titre répété. Un lien `#…` cherche d'abord un titre de son propre fichier, donc dans la langue lue,
+puis un bloc de la page. Une ancre qui n'est ni l'un ni l'autre ne mène nulle part : le lien est publié tel
+qu'écrit, et signalé. Ces ancres valent à l'intérieur du fichier ; pour un lien venu d'ailleurs, vise le bloc.
+
 ### Demander un onglet
 
 Un dépôt qui a besoin d'une page de manuel que le site n'affiche pas — un onglet absent du
@@ -839,6 +847,7 @@ en nommant le dépôt et le fichier :
   onglet (voir « Demander un onglet ») ;
 - une image écartée : absente, hors de `9_Assets/`, d'un autre format ou illisible ;
 - un titre de niveau 1 (`# …`) ;
+- un lien vers une ancre qui n'existe pas (`#…`), nommée ;
 - un fichier illisible (pas du texte UTF-8).
 
 Aucun de ces problèmes ne retire le produit du site ni n'interrompt le build : le site publie, le
