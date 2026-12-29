@@ -21,7 +21,10 @@
       },
       "repo": "https://github.com/zUrp-SoftWorks/starminator",
       "release": null,
-      "license": null,
+      "license": {
+        "spdx_id": "GPL-3.0",
+        "name": "GNU General Public License v3.0"
+      },
       "artifacts": null,
       "repoFiles": {
         "LICENSE-HARDWARE": null
