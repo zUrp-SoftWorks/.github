@@ -540,6 +540,9 @@ category:
   fr: Adaptateur
 ```
 
+- **Un texte écrit une fois est en anglais**, la langue du site : la page le marque ainsi, et un
+  lecteur d'écran le prononce en anglais, même pour un lecteur français. Un texte écrit seulement en
+  français s'écrit donc par langue, avec la seule ligne `fr:` ; de même pour toute autre langue.
 - **La page porte toutes les langues** d'un champ écrit par langue, et le lecteur en voit une :
   celle qu'il a choisie avec le bouton des langues, sinon celle de son navigateur, sinon l'anglais,
   la langue du site, sinon la première que le champ écrit. Son choix est retenu d'une page à
@@ -810,7 +813,7 @@ de chacun sont servies.
   image de plus de 600 Ko dans le site construit. Une source plus lourde passe, mais elle alourdit le
   dépôt : vise moins de 1 Mo, 1600 px de large au plus (le site ne sert pas plus large).
 - **Une image absente, hors de `9_Assets/` ou illisible n'est pas affichée**, et elle est signalée.
-  Le reste du manuel est publié.
+  Un lien qui ne contenait qu'elle (`[![vue](vue.png)](page.md)`) ne l'est pas non plus. Le reste du manuel est publié.
 - **Seules les images d'un fichier d'un onglet sont servies**, dans toutes ses langues : une image
   du dossier qu'aucun fichier d'un onglet n'affiche n'est pas publiée.
 
