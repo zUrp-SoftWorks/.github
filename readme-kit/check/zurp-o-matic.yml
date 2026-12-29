@@ -12,7 +12,7 @@ site: https://zurp-softworks.github.io
 
 # The slugs no product may have: the folders of the site's own pages and files (a product's page is
 # /<slug>/). A member repository whose slug is one of them is skipped, the report says why.
-reservedSlugs: [brand]
+reservedSlugs: [brand, fonts]
 
 # The repository of the organisation README, in the organisation: the README kit, the snapshot of
 # the catalog and its report are published there after each deployment (.github/workflows/deploy.yml,
