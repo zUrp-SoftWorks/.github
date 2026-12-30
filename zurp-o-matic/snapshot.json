@@ -35,30 +35,11 @@
       "readmeImagePath": null
     }
   ],
-  "problems": [
-    {
-      "kind": "sheet-field-ignored",
-      "severity": "notice",
-      "repo": "starminator",
-      "release": null,
-      "file": "9_Assets/zurp.yml",
-      "field": "reference",
-      "message": "repository starminator (9_Assets/zurp.yml): field `reference`: unknown field — ignored, the product is published without it"
-    },
-    {
-      "kind": "comparison-impossible",
-      "severity": "notice",
-      "repo": ".github",
-      "release": null,
-      "file": "zurp-o-matic/snapshot.json",
-      "field": null,
-      "message": "the snapshot published (zUrp-SoftWorks/.github, zurp-o-matic/snapshot.json): a catalog snapshot of contract 13, this engine compares contract 14 only — comparison impossible, nothing compared"
-    }
-  ],
+  "problems": [],
   "comparison": {
     "repo": "zUrp-SoftWorks/.github",
     "file": "zurp-o-matic/snapshot.json",
-    "state": "impossible",
-    "products": null
+    "state": "compared",
+    "products": 1
   }
 }
