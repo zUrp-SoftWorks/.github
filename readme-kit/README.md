@@ -830,12 +830,12 @@ de chacun sont servies.
   l'un sous l'autre), et il est signalé.
 - **Pas de HTML** : une balise écrite dans un manuel s'affiche en texte, elle n'est pas interprétée.
   Tout ce qui se met en forme passe par le Markdown.
-- **Les liens** : un lien vers un autre fichier du manuel (`[Setup](setup.en.md)`) mène au bloc de
-  son onglet, sur la même page ; un lien relatif vers un autre fichier du dépôt
-  (`[schéma](../../1_Board/…pdf)`, relatif au fichier `.md`), ou vers un fichier du manuel que la
-  page ne montre pas, mène à ce fichier sur GitHub ; un lien absolu (`https://…`) est inchangé. Un lien
-  vers une section du même fichier (`[Installer](#installer)`) mène à son titre, comme sur GitHub (voir
-  « Les ancres »).
+- **Les liens** s'écrivent comme pour GitHub, et mènent au même endroit sur la page : vers un autre
+  fichier du manuel (`[Setup](setup.en.md)`), au bloc de son onglet ; vers une section d'un autre fichier
+  (`[Mise au point](usage.en.md#focus)`) ou du même (`[Installer](#installer)`), à cette section (voir
+  « Les ancres »). Un lien relatif vers un autre fichier du dépôt (`[schéma](../../1_Board/…pdf)`, relatif
+  au fichier `.md`), vers un fichier du manuel que la page ne montre pas, ou qui porte une requête
+  (`usage.en.md?plain=1`), mène à ce fichier sur GitHub ; un lien absolu (`https://…`) est inchangé.
 
 ### Les images
 
@@ -860,9 +860,20 @@ fait un.
 
 Dans un fichier, l'ancre d'un titre est celle que GitHub lui donne : en minuscules, accents gardés,
 ponctuation retirée, un tiret par espace (`## Étape 2 : régler` → `#étape-2--régler`), `-1`, `-2`… à la suite
-pour un titre répété. Un lien `#…` cherche d'abord un titre de son propre fichier, donc dans la langue lue,
-puis un bloc de la page. Une ancre qui n'est ni l'un ni l'autre ne mène nulle part : le lien est publié tel
-qu'écrit, et signalé. Ces ancres valent à l'intérieur du fichier ; pour un lien venu d'ailleurs, vise le bloc.
+pour un titre répété. Écris tes liens avec elle :
+
+- **dans le même fichier**, `#…` : le lien cherche d'abord un titre de ce fichier, donc dans la langue lue,
+  puis un bloc de la page. Une ancre qui n'est ni l'un ni l'autre ne mène nulle part : le lien est publié
+  tel qu'écrit, et signalé ;
+- **vers un autre fichier du manuel**, `usage.en.md#focus` : vise la section, le lien y mène. Un lecteur à
+  qui l'onglet visé est montré dans une autre langue arrive au bloc de cet onglet, dans sa langue : le site
+  ne devine pas quel titre français répond à un titre anglais. Une section que le fichier visé n'a pas mène
+  aussi au bloc, et elle est signalée.
+
+Sur la page du produit, l'ancre d'un titre porte son onglet et sa langue, `#<onglet>.<langue>.<ancre>`
+(`#usage.en.focus`) : c'est l'adresse à partager. Un lecteur à qui l'onglet est montré dans une autre langue
+arrive à son bloc (sans JavaScript, il reste en haut de la page). Pour un lien venu d'ailleurs qui doit durer,
+vise le bloc : son ancre ne change pas quand un titre change.
 
 ### Demander un onglet
 
@@ -883,6 +894,7 @@ en nommant le dépôt et le fichier :
 - une image écartée : absente, hors de `9_Assets/`, d'un autre format ou illisible ;
 - un titre de niveau 1 (`# …`) ;
 - un lien vers une ancre qui n'existe pas (`#…`), nommée ;
+- un lien vers une section que le fichier visé n'a pas (`usage.en.md#…`), avec ce fichier et la section ;
 - un fichier illisible (pas du texte UTF-8).
 
 Aucun de ces problèmes ne retire le produit du site ni n'interrompt le build : le site publie, le
