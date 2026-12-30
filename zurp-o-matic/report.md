@@ -2,15 +2,11 @@
 
 Source: GitHub (zUrp-SoftWorks, authenticated) — 1 product(s) published, 0 skipped, 0 release(s) ignored, 0 with a manual, 0 manual problem(s), 0 with release artifacts, 0 publishing some, 0 part(s) left out and 0 notice(s) of the organisation.
 
-Problems: 0 unpublished (a product not published), 0 partial (a product published without one of its parts), 1 notice (nothing left out).
+Problems: 0 unpublished (a product not published), 0 partial (a product published without one of its parts), 0 notice (nothing left out).
 
-Comparison: impossible with the snapshot published (zUrp-SoftWorks/.github, zurp-o-matic/snapshot.json) — nothing compared, the reason in the problems.
+Comparison: with the snapshot published (zUrp-SoftWorks/.github, zurp-o-matic/snapshot.json), 1 product(s) — 0 problem(s).
 
 | Product | Slug | Origin | Source link | Artifacts | Manual |
 | --- | --- | --- | --- | --- | --- |
 | Starminator | `starminator` | repository starminator | https://github.com/zUrp-SoftWorks/starminator | no release artifact | no manual |
-
-### Comparison with the last deployment impossible
-
-- the snapshot published (zUrp-SoftWorks/.github, zurp-o-matic/snapshot.json): a catalog snapshot of contract 14, this engine compares contract 15 only — comparison impossible, nothing compared
 
