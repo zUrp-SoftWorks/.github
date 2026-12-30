@@ -1,5 +1,5 @@
 {
-  "contract": 13,
+  "contract": 14,
   "source": "github",
   "org": "zUrp-SoftWorks",
   "read": "GitHub (zUrp-SoftWorks, authenticated)",
@@ -31,7 +31,8 @@
       },
       "manual": null,
       "posterPath": "9_Assets/boite-starminator.webp",
-      "posterFile": "starminator.webp"
+      "posterFile": "starminator.webp",
+      "readmeImagePath": null
     }
   ],
   "problems": [
@@ -43,12 +44,21 @@
       "file": "9_Assets/zurp.yml",
       "field": "reference",
       "message": "repository starminator (9_Assets/zurp.yml): field `reference`: unknown field — ignored, the product is published without it"
+    },
+    {
+      "kind": "comparison-impossible",
+      "severity": "notice",
+      "repo": ".github",
+      "release": null,
+      "file": "zurp-o-matic/snapshot.json",
+      "field": null,
+      "message": "the snapshot published (zUrp-SoftWorks/.github, zurp-o-matic/snapshot.json): a catalog snapshot of contract 13, this engine compares contract 14 only — comparison impossible, nothing compared"
     }
   ],
   "comparison": {
     "repo": "zUrp-SoftWorks/.github",
     "file": "zurp-o-matic/snapshot.json",
-    "state": "compared",
-    "products": 1
+    "state": "impossible",
+    "products": null
   }
 }

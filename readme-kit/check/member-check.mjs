@@ -3085,7 +3085,8 @@ var {
 } = yaml;
 
 // zurp-o-matic/catalog/fields.mjs
-var BASE_SHEET_FIELDS = ["name", "section", "status", "poster", "kinds", "custom", "url", "docs"];
+var BASE_SHEET_FIELDS = ["name", "section", "status", "poster", "readmeImage", "kinds", "custom", "url", "docs"];
+var IMAGE_FIELDS = Object.freeze({ poster: "posterPath", readmeImage: "readmeImagePath" });
 var DEDUCED = {
   slug: "the slug is the repository name in lower case",
   origin: "the origin is the repository the sheet is read from",
@@ -3097,6 +3098,7 @@ var DEDUCED = {
   manual: "the manual is read from the files of the repository's manual folder",
   posterPath: "the poster is the file named by `poster`",
   posterFile: "the poster is the file named by `poster`",
+  readmeImagePath: "the image of the README header is the file named by `readmeImage`",
   version: "the version is the tag of the latest GitHub release",
   order: "the order inside a section is the engine's default (the release dates, then the names) or the one the organisation's interpretation declares (`compareInSection`)"
 };
@@ -3105,6 +3107,8 @@ function engineField(name) {
   if (Object.hasOwn(DEDUCED, name)) return `a field the engine deduces (${DEDUCED[name]}), never declared by the organisation`;
   return null;
 }
+var withoutCase = (text) => text.toLowerCase();
+var listedAs = (list, text) => list.find((entry) => withoutCase(entry) === withoutCase(text));
 var FIELD_TYPES = {
   // A non-empty text, trimmed; `pattern` (a regular expression the text as written matches) and
   // `means` (what it is, for the message: « a #rrggbb colour ») are optional.
@@ -3460,6 +3464,7 @@ var KINDS = Object.freeze({
   "product-skipped": "unpublished",
   "sheet-field-left-out": "partial",
   "poster-left-out": "partial",
+  "readme-image-left-out": "partial",
   "sheet-field-missing": "partial",
   "sheet-field-ignored": "notice",
   "sheet-off-vocabulary": "notice",
@@ -3475,8 +3480,8 @@ var KINDS = Object.freeze({
   "nature-unmet": "notice",
   "nature-unmet-blocking": "notice"
 });
-var STRICT_KINDS = Object.freeze(["product-skipped", "sheet-field-left-out", "sheet-field-missing", "sheet-off-vocabulary", "poster-left-out", "release-ignored", "org-left-out", "manual-left-out"]);
-var SHEET_KINDS = Object.freeze(["sheet-field-left-out", "sheet-field-missing", "poster-left-out", "sheet-field-ignored", "sheet-off-vocabulary"]);
+var STRICT_KINDS = Object.freeze(["product-skipped", "sheet-field-left-out", "sheet-field-missing", "sheet-off-vocabulary", "poster-left-out", "readme-image-left-out", "release-ignored", "org-left-out", "manual-left-out"]);
+var SHEET_KINDS = Object.freeze(["sheet-field-left-out", "sheet-field-missing", "poster-left-out", "readme-image-left-out", "sheet-field-ignored", "sheet-off-vocabulary"]);
 var NATURE_KINDS = Object.freeze(["nature-notice", "nature-unmet", "nature-unmet-blocking"]);
 var ORGANISATION_KINDS = Object.freeze(["org-left-out", "org-notice"]);
 function problem(kind, { repo, release = null, file: file2 = null, field = null, message }) {
@@ -3867,7 +3872,7 @@ function naturesOf(raw, { sheetFields, repoFiles }, problems) {
   }
   return natures;
 }
-var productKey = (field) => field === "poster" ? "posterPath" : field;
+var productKey = (field) => Object.hasOwn(IMAGE_FIELDS, field) ? IMAGE_FIELDS[field] : field;
 function meetsRequirement(req, product) {
   if ("manual" in req) {
     const tab = product.manual?.tabs?.find((t) => t.id === req.manual);
@@ -4151,24 +4156,29 @@ function parseConfig(raw, { root, file: file2 = join(root, CONFIG_FILE) }) {
       reservedSlugs = list;
     }
   }
-  const ids = (k) => {
+  const entries = (k, what, wrong) => {
     const list = vocabulary[k];
     if (!(k in vocabulary)) return [];
     if (!Array.isArray(list) || !list.length) {
-      problems.push(`${key("vocabulary", k)}: must be a non-empty list of identifiers`);
+      problems.push(`${key("vocabulary", k)}: must be a non-empty list of ${what}`);
       return [];
     }
-    const seen = /* @__PURE__ */ new Set();
-    list.forEach((id, i) => {
-      if (typeof id !== "string" || !ID.test(id)) problems.push(`\`vocabulary.${k}[${i}]\`: ${JSON.stringify(id ?? null)} is not an identifier (lower case letters, digits, - and _, starting with a letter)`);
-      else if (seen.has(id)) problems.push(`\`vocabulary.${k}[${i}]\`: ${JSON.stringify(id)} is listed twice`);
-      else seen.add(id);
+    const seen = /* @__PURE__ */ new Map();
+    list.forEach((entry, i) => {
+      const say = (text) => problems.push(`\`vocabulary.${k}[${i}]\`: ${JSON.stringify(entry ?? null)} ${text}`);
+      const bad = wrong(entry);
+      if (bad !== null) return say(bad);
+      const first = seen.get(withoutCase(entry));
+      if (first === void 0) seen.set(withoutCase(entry), entry);
+      else say(first === entry ? "is listed twice" : `is listed twice, the first time as ${JSON.stringify(first)} (upper and lower case make no difference)`);
     });
     return list;
   };
-  const sections = ids("sections");
-  const statuses = ids("statuses");
-  const manualTabs = ids("manualTabs");
+  const notText = (v) => !isText2(v) ? "is not a non-empty text" : v !== v.trim() ? "starts or ends with a space" : null;
+  const notId = (v) => typeof v !== "string" || !ID.test(v) ? "is not an identifier (lower case letters, digits, - and _, starting with a letter)" : null;
+  const sections = entries("sections", "texts", notText);
+  const statuses = entries("statuses", "texts", notText);
+  const manualTabs = entries("manualTabs", "identifiers", notId);
   const oneOf = (k, value, list, listKey) => {
     if (value !== void 0 && !list.includes(value)) problems.push(`${k}: ${JSON.stringify(value)} is not one of ${listKey} (${list.join(", ")})`);
   };
@@ -24318,7 +24328,7 @@ function sheetFieldSchema(spec) {
   });
   return spec.optional ? schema2.optional() : schema2;
 }
-function posterSchema(assets) {
+function imageSchema(assets) {
   return v4_exports.string({ error: missingOr(`must name a file of ${assets}/`) }).superRefine((p, ctx) => {
     if (!isText3(p)) ctx.addIssue({ code: "custom", message: `must name a file of ${assets}/` });
     else if (p.startsWith("/") || p.split("/").some((s) => s === ".." || s === "." || s === "")) {
@@ -24343,7 +24353,8 @@ function sheetShape({ members: { assets }, sheetFields }) {
     name: fieldSchema({ type: "text" }),
     section: fieldSchema({ type: "text" }),
     status: fieldSchema({ type: "text" }),
-    poster: posterSchema(assets).optional(),
+    poster: imageSchema(assets).optional(),
+    readmeImage: imageSchema(assets).optional(),
     kinds: kindsSchema(),
     // The label of the nature `custom` (natures.mjs): a non-empty text — written empty, it is ill-typed.
     custom: v4_exports.string({ error: "must be a non-empty text (the label of the nature custom)" }).trim().min(1, { error: "must be a non-empty text (the label of the nature custom)" }).optional(),
@@ -24377,10 +24388,11 @@ function readSheet(sheet, config2) {
     const value = own2 && !own2.optional && sheet[key] === null ? void 0 : sheet[key];
     const parsed = schema2.safeParse(value);
     if (parsed.success) {
+      const listed = Object.hasOwn(vocabulary, key) ? listedAs(vocabulary[key], parsed.data) : void 0;
       const absent = parsed.data === void 0 || parsed.data === null && own2?.type === "opaque";
-      if (!absent) fields[key] = parsed.data;
+      if (!absent) fields[key] = listed ?? parsed.data;
       else if (own2 && !own2.optional) notices.missing.push({ field: key, text: `field \`${key}\`: missing \u2014 expected by the organisation, the product is published without it` });
-      if (Object.hasOwn(vocabulary, key) && !vocabulary[key].includes(parsed.data)) {
+      if (Object.hasOwn(vocabulary, key) && listed === void 0) {
         notices.offVocabulary.push({ field: key, text: `field \`${key}\`: ${JSON.stringify(parsed.data)} is not ${key === "section" ? "a section" : "a status"} of the vocabulary (expected one of: ${vocabulary[key].join(", ")}) \u2014 published as written` });
       }
       continue;
@@ -24433,7 +24445,7 @@ function requirementWhere(req, members2) {
   if ("repoFile" in req) return { file: req.repoFile, field: null };
   return { file: null, field: null };
 }
-async function posterImageProblem(bytes) {
+async function sheetImageProblem(bytes) {
   try {
     const meta3 = await sharp(bytes).metadata();
     if (!POSTER_FORMATS.has(meta3.format) || !meta3.width || !meta3.height) {
@@ -24445,11 +24457,21 @@ async function posterImageProblem(bytes) {
     return `does not decode as an image (${String(e?.message ?? e).split("\n")[0]})`;
   }
 }
+async function readSheetImage(backend, repo, { sheet, leftOut, assets }, field) {
+  const none = { path: null, bytes: null, missing: null };
+  if (!isSheet(sheet) || typeof sheet[field] !== "string" || leftOut.some((l) => l.field === field)) return none;
+  const path = `${assets}/${sheet[field]}`;
+  const bytes = await backend.readFile(repo, path);
+  if (bytes === null) return { ...none, missing: `${path} does not exist in the repository` };
+  const bad = await sheetImageProblem(bytes);
+  return bad ? { ...none, missing: `${path} ${bad}` } : { path, bytes, missing: null };
+}
 async function readRepoProducts(backend, { config: config2 }) {
   const { assets, sheet: sheetPath } = config2.members;
   const interpretation = await loadInterpretation(config2);
   const products = [];
   const problems = [];
+  const images = [];
   for (const { name: repoName2, url: url2, license } of await backend.listRepos()) {
     const raw = await backend.readFile(repoName2, sheetPath);
     if (raw === null) continue;
@@ -24476,31 +24498,25 @@ async function readRepoProducts(backend, { config: config2 }) {
       slugProblem = `repository name: slug ${JSON.stringify(slug)} cannot be a page of the site (lower-case letters, digits, - and _ only${reserved})`;
       own2.push(slugProblem);
     }
-    let posterBytes = null;
-    let posterMissing = null;
-    const named = isSheet(sheet) && typeof sheet.poster === "string" && !leftOut.some((l) => l.field === "poster");
-    if (named) {
-      const path = `${assets}/${sheet.poster}`;
-      posterBytes = await backend.readFile(repoName2, path);
-      if (posterBytes === null) {
-        posterMissing = `${path} does not exist in the repository`;
-      } else {
-        const bad = await posterImageProblem(posterBytes);
-        if (bad) posterMissing = `${path} ${bad}`;
-      }
-    } else if (isSheet(sheet) && sheet.poster === void 0) {
-      posterMissing = "none declared";
+    const poster = await readSheetImage(backend, repoName2, { sheet, leftOut, assets }, "poster");
+    const posterMissing = isSheet(sheet) && sheet.poster === void 0 ? "none declared" : poster.missing;
+    const readmeImage = await readSheetImage(backend, repoName2, { sheet, leftOut, assets }, "readmeImage");
+    for (const [field, { path, bytes }] of Object.entries({ poster, readmeImage })) {
+      if (path !== null) images.push({ repo: repoName2, field, path, bytes });
     }
     if (own2.length) {
       skip(own2);
       continue;
     }
-    if (posterMissing !== null) posterBytes = null;
     for (const [kind, list] of [["sheet-field-ignored", unread], ["sheet-field-left-out", leftOut], ["sheet-field-missing", missing], ["sheet-off-vocabulary", offVocabulary]]) {
       for (const { field, text } of list) problems.push(problem(kind, { repo: repoName2, file: sheetPath, field, message: `${where}: ${text}` }));
     }
     if (posterMissing !== null) {
       problems.push(problem("poster-left-out", { repo: repoName2, file: sheetPath, field: "poster", message: `${where}: field \`poster\`: ${posterMissing} \u2014 the product is published without a poster` }));
+    }
+    if (readmeImage.missing !== null) {
+      const shown = poster.path === null ? "no image" : "the poster";
+      problems.push(problem("readme-image-left-out", { repo: repoName2, file: sheetPath, field: "readmeImage", message: `${where}: field \`readmeImage\`: ${readmeImage.missing} \u2014 the product is published without it, the header of its README shows ${shown}` }));
     }
     const ignored = [];
     const releases = await backend.listReleases(repoName2);
@@ -24511,9 +24527,7 @@ async function readRepoProducts(backend, { config: config2 }) {
     const repoFiles = await readRepoFiles(backend, repoName2, config2.repoFiles);
     const { artifacts, files: artifactFiles } = await readArtifacts(backend, repoName2, releases, config2);
     const { manual, problems: manualOwn, files: manualFiles } = await readManual(backend, repoName2, { origin }, config2);
-    const { poster, ...sheetFields } = fields;
-    const hasPoster = posterBytes !== null;
-    const ext = hasPoster ? poster.match(POSTER_EXT)[0].toLowerCase() : null;
+    const sheetFields = Object.fromEntries(Object.entries(fields).filter(([name]) => !Object.hasOwn(IMAGE_FIELDS, name)));
     const product = {
       slug,
       origin,
@@ -24526,11 +24540,14 @@ async function readRepoProducts(backend, { config: config2 }) {
       repoFiles,
       manual,
       // The poster as the member repository holds it, the file its sheet names: the path the
-      // README header shows, relative to the repository's root. Null without a poster.
-      posterPath: hasPoster ? `${assets}/${poster}` : null,
+      // README header shows, relative to the repository's root. Null without a poster: a poster read
+      // and decoded, or none, never a path to a file the product does not carry.
+      posterPath: poster.path,
       // Named after the slug, not after the sheet's file: Astro names the optimised variants after
       // the source file (_astro/<name>.<hash>.webp). Null without a poster.
-      posterFile: hasPoster ? `${slug}${ext}` : null
+      posterFile: poster.path === null ? null : `${slug}${poster.path.match(POSTER_EXT)[0].toLowerCase()}`,
+      // The image of the README header, in place of the poster there: its path, or null, the same.
+      readmeImagePath: readmeImage.path
     };
     if (interpretation) {
       const bytes = (sha2563) => {
@@ -24552,14 +24569,14 @@ async function readRepoProducts(backend, { config: config2 }) {
     }
     products.push({
       ...product,
-      posterBytes,
+      posterBytes: poster.bytes,
       // sha256 → bytes of each artifact downloaded: written beside the snapshot, never in it.
       artifactFiles,
       // local file name → original bytes of each image of the manual: written beside the snapshot, never in it.
       manualFiles
     });
   }
-  return { products, problems };
+  return { products, problems, images };
 }
 
 // zurp-o-matic/catalog/source.mjs
@@ -24782,7 +24799,7 @@ async function checkMember({ root, config: config2, repo = basename(resolve3(roo
     return { member: false, status: `${where}: no ${sheet} \u2014 not a member of ${config2.org}, nothing checked`, findings: [], product: null };
   }
   const reading = { ...config2, files: { ...config2.files, interpretation: null } };
-  const { products, problems } = await readRepoProducts(backend, { config: reading });
+  const { products, problems, images } = await readRepoProducts(backend, { config: reading });
   const product = products[0] ?? null;
   const findings = [];
   const say = (severity, message) => findings.push({ severity, message });
@@ -24790,10 +24807,9 @@ async function checkMember({ root, config: config2, repo = basename(resolve3(roo
     if (NATURE_KINDS.includes(p.kind)) continue;
     say(p.kind === "product-skipped" ? "error" : "warning", p.message);
   }
-  const posterPath = product ? product.posterPath : [...backend.read.keys()].find((p) => p !== sheet) ?? null;
-  if (posterPath !== null) {
-    const bad = extensionProblem(posterPath, backend.read.get(posterPath));
-    if (bad) say("warning", `${where} (${sheet}): field \`poster\`: ${posterPath} ${bad}${product ? " \u2014 published by the build all the same" : ""}`);
+  for (const { field, path, bytes } of images) {
+    const bad = extensionProblem(path, bytes);
+    if (bad) say("warning", `${where} (${sheet}): field \`${field}\`: ${path} ${bad}${product ? " \u2014 published by the build all the same" : ""}`);
   }
   for (const image of product?.manual?.images ?? []) {
     const bad = extensionProblem(image.source, product.manualFiles.get(image.file));

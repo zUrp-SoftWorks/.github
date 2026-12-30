@@ -1,7 +1,7 @@
 # Kit README — mode d'emploi
 
 **Date** : 2026-10-03
-**Dernière révision** : 2026-12-29
+**Dernière révision** : 2026-12-30
 **Statut** : généré par `zurp-o-matic/readme-kit.mjs` (dépôt du site) à chaque déploiement — ne pas éditer à la main
 **Référencé par** : `.github/workflows/deploy.yml` du site (job `org-readme`), `readme-kit/README.md` du site
 
@@ -42,8 +42,8 @@ Un nouveau projet de l'organisation commence par ce dossier. Chaque fichier ci-d
    s'écrit. Un champ facultatif absent ne retire que lui-même : la page du projet, sa boîte en rayon, sa carte d'aperçu et sa
    ligne du README de l'organisation montrent ce que la fiche écrit, et rien à la place du reste.
    Le site ne lit jamais le fichier `.example`. Pose ensuite l'affiche que la fiche nomme, si elle en nomme une
-   (§ 2, « L'affiche, facultative »), et déclare les natures du projet (§ 5, « Les natures du
-   projet »).
+   (§ 2, « L'affiche, facultative »), de même l'image de son README (§ 2, « L'image du README,
+   facultative »), et déclare les natures du projet (§ 5, « Les natures du projet »).
 2. **Son README.** [`member-readme.md`](member-readme.md) (ce dossier) est le **squelette de
    README** : un README presque vide, en anglais, dont les commentaires disent où coller le bloc
    d'en-tête du produit et le bloc de pied de page (§ 2). Copie-le en `README.md` à la racine du
@@ -78,7 +78,10 @@ publié, et dit :
   dépôt l'écrit en avertissement, et passe. Une faute de frappe se corrige dans la fiche ; une
   section ou un statut qui manque au vocabulaire se demande (« Demander un élément nouveau », plus
   bas). Une section ou un statut absent, ou qui n'est pas un texte, laisse toujours le projet hors du
-  catalogue.
+  catalogue. **Majuscules et minuscules ne comptent pas** : une section ou un statut qui ne diffère d'une
+  valeur du vocabulaire que par la casse est cette valeur ; le produit est publié avec la forme de la
+  liste, et rien n'est signalé. Toute autre différence (un accent, une lettre) met la valeur hors du
+  vocabulaire.
 
 Chaque cas est nommé, avec son champ, par le rapport du build du site (résumé du job `build` de son
 déploiement, onglet **Actions**) et par le contrôle en CI du dépôt (§ 5, « Le contrôle en CI ») : en
@@ -131,18 +134,29 @@ est la plus récente vient en tête ; les produits sans release suivent, par ord
 
 Pour chaque produit, copie le bloc de `repos/<produit>.md` (ce dossier) **en tête** du `README.md`
 de son dépôt, **une seule fois**. Le bloc va du commentaire `<!-- zurp-readme-header:begin … -->` au commentaire
-`<!-- zurp-readme-header:end -->`, tous deux inclus. Il ne contient que des adresses, dont le contenu est servi
-ailleurs : **il se met à jour seul** quand le site se reconstruit (release publiée dans un dépôt,
-`9_Assets/` modifié). Ne le recolle pas, ne le modifie pas. Le texte du README (titre, présentation,
-documentation) s'écrit à la main sous le bloc, comme dans tout dépôt.
+`<!-- zurp-readme-header:end -->`, tous deux inclus. Il ne contient que des adresses, dont le contenu est tenu à
+jour ailleurs : l'image est un fichier du dépôt, les badges suivent **seuls** quand le site se
+reconstruit (release publiée dans un dépôt, `9_Assets/` modifié). Ne le modifie pas, et ne le recolle
+que dans le cas ci-dessous. Le texte du README (titre, présentation, documentation) s'écrit à la main
+sous le bloc, comme dans tout dépôt.
 
-Dans l'ordre :
+**Quand recoller l'en-tête.** Un bloc à jour (« Un bloc collé avant cette version », plus bas) ne se
+recolle que dans un cas : l'image qu'il montre n'est plus le même fichier, car il en porte le chemin.
+**Recolle-le quand tu ajoutes, changes ou retires `readmeImage:`** — ou, dans une fiche sans
+`readmeImage:`, `poster:`. Pousse d'abord la fiche et l'image : `repos/<produit>.md` suit au
+déploiement suivant du site ; copie-le alors à la place de l'ancien bloc. Tant que l'ancien y est,
+l'écart est signalé, sans rien bloquer (§ 5, « Ce que le build compare au kit »). C'est l'exception
+au « never again » que dit le commentaire d'ouverture du bloc. Une nouvelle version de l'image sous
+le même nom ne demande rien.
 
-- **L'affiche** du produit, `9_Assets/<produit>.webp` du dépôt lui-même (le fichier que nomme
-  `poster:`), en chemin relatif : elle s'affiche aussi dans un clone hors ligne. Elle mène à la page
-  du produit sur le site. **Un produit publié sans affiche n'en a pas dans son bloc**, qui commence
-  au badge de statut ; s'il en pose une plus tard, son bloc change : recolle-le alors une fois (le
-  build signale l'écart, § 5, « Ce que le build compare au kit »).
+Le bloc porte, dans l'ordre :
+
+- **L'image du README**, quand la fiche en nomme une (`readmeImage:`, plus bas), large de 800 px, à
+  la place de l'affiche ; **sinon l'affiche** du produit, `9_Assets/<produit>.webp` du dépôt lui-même
+  (le fichier que nomme `poster:`), large de 420 px. L'une comme l'autre est en chemin relatif : elle
+  s'affiche aussi dans un clone hors ligne ; et elle mène à la page du produit sur le site. **Un
+  produit publié sans affiche n'en a pas dans son bloc**, qui commence au badge de statut s'il n'a pas
+  non plus d'image du README.
 - **Le badge de statut**, dessiné par shields.io depuis `https://zurp-softworks.github.io/brand/status/<produit>.json`, que le site réécrit à
   chaque build : le statut du produit et, s'il en a une, le tag de sa dernière release.
 - **Le badge de licence logicielle**, `https://zurp-softworks.github.io/brand/badges/<produit>/software.svg`, dessiné par le site à chaque build :
@@ -171,19 +185,36 @@ endroits ; l'en-tête de son README n'en montre aucune (plus haut). Rien n'est �
 en attendant. Le rapport du build du site et le contrôle en CI le signalent, en avertissement. Le jour
 où le dépôt pose son affiche et la nomme, elle remplace la boîte provisoire au build suivant.
 
+**L'image du README, facultative.** La fiche peut nommer une autre image pour l'en-tête du README
+(`readmeImage:` de `9_Assets/zurp.yml`), une capture de l'interface du logiciel par exemple :
+l'en-tête la montre **à la place de l'affiche**, plus large. Elle n'est que là : le site, la carte
+d'aperçu et le README de l'organisation gardent l'affiche.
+
+```yaml
+poster: gizmo.webp                  # la boîte : le site, la carte d'aperçu
+readmeImage: gizmo-screenshot.webp  # l'en-tête du README, à la place de l'affiche
+```
+
+Ses règles sont celles de l'affiche : un fichier de `9_Assets/`, nommé par son chemin dans ce dossier
+(ni `/` en tête, ni `..`), PNG, JPEG, WebP ou AVIF, dont les octets sont bien une image. Sans ce
+champ, l'en-tête montre l'affiche, et rien n'est signalé. Quand l'image nommée est absente du dépôt,
+hors de `9_Assets/`, d'un format refusé ou illisible, le produit est publié quand même : **l'en-tête
+revient à l'affiche**, ou à aucune image si le produit n'a pas d'affiche, et le rapport du build du
+site et le contrôle en CI le signalent, en avertissement. Ajouter, changer ou retirer ce champ demande
+de **recoller l'en-tête** (« Quand recoller l'en-tête », plus haut).
+
 **Un bloc collé avant cette version** (affiche et badge de statut seulement, ou avec l'ancien badge
 de licence de GitHub, `![licence](https://img.shields.io/github/license/…)`) : **recolle-le une
 fois**, marqueurs compris, pour recevoir les deux badges de licence. Un dépôt qui porte encore un
-ancien en-tête (nom, slogan, badges de licence, phrase de licence) : remplace-le de même, une
-dernière fois, par ce bloc.
+ancien en-tête (nom, slogan, badges de licence, phrase de licence) : remplace-le de même par ce bloc.
 
 **Le pied de page**, le même pour tous les produits. Copie le bloc de `footer.md` (ce dossier :
 [`zUrp-SoftWorks/.github` → `readme-kit/footer.md`](https://github.com/zUrp-SoftWorks/.github/blob/main/readme-kit/footer.md))
 **à la fin** du `README.md` de chaque dépôt, après les deux parties de langue, **une seule fois**. Le
 bloc va du commentaire `<!-- zurp-readme-footer:begin … -->` au commentaire `<!-- zurp-readme-footer:end -->`, tous
 deux inclus. Il **remplace la signature écrite à la main** : un README n'a pas d'autre signature.
-Comme l'en-tête, il ne contient que des adresses, et il **se met à jour seul** : ne le recolle pas,
-ne le modifie pas. Dans l'ordre :
+Il ne contient que des adresses, et il **se met à jour seul** : ne le recolle jamais, ne le modifie
+pas. Dans l'ordre :
 
 - **La plaque** zUrp SoftWorks, https://zurp-softworks.github.io/brand/zurp-plate.webp, l'enseigne lumineuse qui ouvre chaque page du site (opaque, dans son cadre noir : elle est la même sur le fond clair et sur le fond sombre de GitHub). Elle mène au site.
 - **La signature**, https://zurp-softworks.github.io/brand/signature.png, une image que le site dessine à chaque build depuis ses
@@ -225,7 +256,7 @@ Le squelette, sur l'exemple de Basilisk (`…` : ce que le projet écrit) :
 
 ```markdown
 <!-- zurp-readme-header:begin … -->
-… le bloc d'en-tête de repos/<produit>.md, collé une fois …
+… le bloc d'en-tête de repos/<produit>.md, collé tel quel …
 <!-- zurp-readme-header:end -->
 
 <h1 align="center">Basilisk</h1>
@@ -337,7 +368,7 @@ fichier de plus de 100 Mo.
 | `6_Driver/` | drivers (INDI, ASCOM…) | Les drivers. |
 | `7_Docs/` | documentation du projet : protocole, notes de conception | La documentation du projet ; le README racine reste la porte d'entrée. |
 | `8_References/` | documents de référence externes (normes, projets amont) | Ce que le projet consulte, pas ce qu'il produit. |
-| `9_Assets/` | images des README et de la doc ; vitrine du site (`zurp.yml` et, s'il en a une, l'affiche : § 2) ; manuel du produit, publié par le site (`manual/`, § 7) | Les ressources pour l'extérieur, et la vitrine lue par le site. |
+| `9_Assets/` | images des README et de la doc ; vitrine du site (`zurp.yml` et, s'il en a, l'affiche et l'image du README : § 2) ; manuel du produit, publié par le site (`manual/`, § 7) | Les ressources pour l'extérieur, et la vitrine lue par le site. |
 
 Hors de cette arborescence, chaque dépôt produit porte ce que donne ce kit pour ses workflows, posé
 une fois et jamais retouché : le workflow de signal, `.github/workflows/zurp-site.yml` (plus bas, « Le
@@ -528,7 +559,8 @@ nomme, avec le dépôt et le champ. Le reste de la fiche est publié.
 Chaque champ de la fiche propre à l'organisation — `tagline`, `slogan`, `category`, `description`,
 `basedOn`, `posterAlt`, et les trois données ci-dessus — s'écrit une fois, ou **une fois par
 langue** : sous le champ, une ligne par langue, son étiquette de langue (`en`, `fr`, `pt-BR`…) puis
-sa valeur. Les champs du moteur (`name`, `section`, `status`, `poster`) s'écrivent une fois.
+sa valeur. Les champs du moteur (`name`, `section`, `status`, `poster`,
+`readmeImage`…) s'écrivent une fois.
 
 ```yaml
 tagline:
@@ -594,7 +626,7 @@ des caractères listés) :
 ### Le contrôle en CI
 
 Le contrôle d'un membre dit, dans la CI du dépôt produit, ce que le build du site fera de lui : sa
-fiche, son affiche, son manuel, les natures qu'il déclare et leurs exigences (plus haut, « Les
+fiche, son affiche, l'image de son README, son manuel, les natures qu'il déclare et leurs exigences (plus haut, « Les
 natures du projet »), et ses écarts au kit (plus bas, « Ce que le build compare au kit »). Il n'est pas copié dans le dépôt : chaque déploiement du site le publie dans
 [`check/`](check/) (ce dossier), avec la configuration de l'organisation qu'il lit, et la CI les
 récupère à chaque exécution.
@@ -629,8 +661,8 @@ GitHub, jamais son API, sans jeton), puis contrôle le dépôt :
   refusée ;
 - **elle passe** sinon, les avertissements dans son journal : ce que le build publierait sans, ou
   tel qu'écrit (un champ obligatoire absent, un champ mal formé, un champ inconnu, une section ou un
-  statut hors du vocabulaire : « Démarrer un projet »), une affiche absente, illisible ou dont l'extension
-  n'est pas le format de ses octets, une faute de déclaration des natures, une exigence de nature
+  statut hors du vocabulaire : « Démarrer un projet »), une affiche ou une image du README absente,
+  illisible ou dont l'extension n'est pas le format de ses octets, une faute de déclaration des natures, une exigence de nature
   non remplie, à tout statut, aucune nature déclarée, un fichier ou une image du manuel, et les écarts
   au kit (plus bas), avec les mots du rapport du build. Quand il ne peut pas lire un fichier du kit
   qu'il compare, il le dit (`kit comparison not run`, en le nommant) et contrôle le reste. Un dépôt
@@ -650,7 +682,8 @@ le dépôt et le fichier, dans le journal de l'étape « README kit » et le ré
 déploiement du site (onglet **Actions**). **Un écart n'empêche jamais la publication du produit**,
 et ne fait jamais échouer le build : le produit est publié quand même. Les écarts :
 
-- `README.md` absent, ou sans le bloc d'en-tête de son produit (§ 2), ou avec ce bloc retouché ;
+- `README.md` absent, ou sans le bloc d'en-tête de son produit (§ 2), ou avec ce bloc retouché, ou
+  resté à l'image d'avant (§ 2, « Quand recoller l'en-tête ») ;
 - de même pour le bloc de pied de page (§ 2) ;
 - `.github/workflows/zurp-site.yml` absent, ou différent de [`zurp-site.yml`](zurp-site.yml) (plus haut, « Le workflow de
   signal ») ;

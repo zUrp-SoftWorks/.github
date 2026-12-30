@@ -23,6 +23,9 @@ status:
 # poster — optional; text: the path of the poster in `9_Assets/`, a file of one of these formats: `.png`, `.jpg`, `.jpeg`, `.webp`, `.avif`.
 # poster:
 
+# readmeImage — optional; text: the image the header of its README shows in place of the poster, by its path in `9_Assets/`, a file of one of the formats of the poster.
+# readmeImage:
+
 # kinds — optional; list of text: the natures of the project, each one of `hardware`, `firmware`, `software`, `web`, `custom` — an empty list declares none.
 # kinds:
 

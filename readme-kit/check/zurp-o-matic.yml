@@ -33,7 +33,7 @@ members:
   manual: manual
 
 # The identifiers of the catalog. Their titles, labels and colours are the site's (content/). A
-# sheet whose section or status is none of them is published as written, and the catalog report
+# sheet whose section or status is none of them, its case aside, is published as written, and the catalog report
 # says it (`sheet-off-vocabulary`; the human's principle of 2026-12-03): the site shows a section
 # out of them after the others, a status out of them by its value, as written.
 vocabulary:
@@ -52,8 +52,8 @@ readmeKit:
   releasedStatus: released
 
 # The fields of a member's sheet that are this organisation's own, in the order of a product. The
-# engine's own fields (name, section, status, poster; kinds, custom, url, docs, the natures of a
-# project: zurp-o-matic/catalog/natures.mjs; and those it deduces: slug, release…) are not
+# engine's own fields (name, section, status, poster, readmeImage; kinds, custom, url, docs, the
+# natures of a project: zurp-o-matic/catalog/natures.mjs; and those it deduces: slug, release…) are not
 # declared here, and cannot be: zurp-o-matic/catalog/fields.mjs. A field of a sheet that is neither
 # the engine's nor declared here is ignored, and the catalog report says so (a typo is caught, its
 # product published without it). Each field has a `type` (text, number, list, opaque) and is
