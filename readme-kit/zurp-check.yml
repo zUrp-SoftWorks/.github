@@ -1,0 +1,31 @@
+# .github/workflows/zurp-check.yml — copied as is from readme-kit/zurp-check.yml of zUrp-SoftWorks/.github.
+#
+# Checks this repository as the build of https://zurp-softworks.github.io/ reads it, at each push and each pull request.
+# The job fails when the check finds an error, and passes otherwise. It fetches the check at each run;
+# when it cannot, it warns that NO CHECK RAN, and passes. A change of the rules reaches it within
+# 5 minutes, with nothing to change here. Do not edit the line of the last step: the build of the site
+# looks for it, as is, in the workflows of the repository.
+name: Check of zUrp-SoftWorks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          # Nothing is installed: no package manager to look for.
+          package-manager-cache: false
+      - name: Check of zUrp-SoftWorks
+        run: |
+          node --input-type=module -e 'import{mkdtempSync as m,writeFileSync as w}from"node:fs";import{tmpdir as t}from"node:os";import{join as j}from"node:path";import{spawnSync as s}from"node:child_process";const u="https://raw.githubusercontent.com/zUrp-SoftWorks/.github/HEAD/readme-kit/check/",f=["member-check.mjs","zurp-o-matic.yml"],d=m(j(t(),"member-check-"));try{for(const n of f){const r=await fetch(u+n,{signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error("HTTP "+r.status+" for "+u+n);w(j(d,n),Buffer.from(await r.arrayBuffer()))}}catch(e){console.log("::warning title=zurp-o-matic::NO CHECK RAN - the check of the organisation could not be fetched from "+u+" ("+(e.cause?.code??e.cause?.message??e.message)+") - this step passes without it");process.exit(0)}const g=process.env.GITHUB_REPOSITORY;process.exit(s(process.execPath,[j(d,f[0]),"--config",j(d,f[1]),...(g?["--repo",g.split("/").pop()]:[])],{stdio:"inherit"}).status??1)'

@@ -1,5 +1,5 @@
 {
-  "contract": 14,
+  "contract": 15,
   "source": "github",
   "org": "zUrp-SoftWorks",
   "read": "GitHub (zUrp-SoftWorks, authenticated)",
@@ -35,11 +35,21 @@
       "readmeImagePath": "9_Assets/capture-m42.webp"
     }
   ],
-  "problems": [],
+  "problems": [
+    {
+      "kind": "comparison-impossible",
+      "severity": "notice",
+      "repo": ".github",
+      "release": null,
+      "file": "zurp-o-matic/snapshot.json",
+      "field": null,
+      "message": "the snapshot published (zUrp-SoftWorks/.github, zurp-o-matic/snapshot.json): a catalog snapshot of contract 14, this engine compares contract 15 only — comparison impossible, nothing compared"
+    }
+  ],
   "comparison": {
     "repo": "zUrp-SoftWorks/.github",
     "file": "zurp-o-matic/snapshot.json",
-    "state": "compared",
-    "products": 1
+    "state": "impossible",
+    "products": null
   }
 }

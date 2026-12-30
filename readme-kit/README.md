@@ -16,16 +16,17 @@ change la fiche du produit (`9_Assets/zurp.yml` de son dépôt).
 
 Ce dossier porte aussi ce qu'un dépôt produit pose **une fois** hors de son README (§ 5) :
 [`zurp-site.yml`](zurp-site.yml), le workflow qui signale le site quand le dépôt change ;
-[`member-check.yml`](member-check.yml), l'étape de CI qui lance le contrôle d'un membre ;
-et [`check/`](check/), le contrôle et la configuration de l'organisation que cette étape récupère à
-chaque exécution. Elle les récupère sans jeton : le dépôt `zUrp-SoftWorks/.github` est public, et doit
-le rester.
+[`zurp-check.yml`](zurp-check.yml), le workflow qui lance le contrôle
+d'un membre, pour un projet sans CI ; [`member-check.yml`](member-check.yml), l'étape qui lance le même
+contrôle, pour un projet qui a déjà une CI ; et [`check/`](check/), le contrôle et la configuration de
+l'organisation que l'un comme l'autre récupère à chaque exécution, sans jeton : le dépôt
+`zUrp-SoftWorks/.github` est public, et doit le rester.
 
 Le travail est fait par le workflow GitHub Actions `.github/workflows/deploy.yml` du dépôt du
 site : construction, déploiement, puis copie du kit ici (job `org-readme`). Il tourne à chaque
 push sur `main` du site, à chaque signal `zurp-catalog` envoyé par un dépôt
-produit (son workflow de signal : release publiée, dépubliée ou supprimée, ce que le site lit du
-dépôt modifié sur `main` — § 5, « Le workflow de signal »), une fois par jour, ou à la main (onglet **Actions** du
+produit (son workflow de signal : release publiée, dépubliée ou supprimée, un des fichiers qu'il
+surveille modifié sur `main` — § 5, « Le workflow de signal »), une fois par jour, ou à la main (onglet **Actions** du
 site → « Deploy to GitHub Pages » → **Run workflow**).
 
 ## Démarrer un projet
@@ -48,9 +49,11 @@ Un nouveau projet de l'organisation commence par ce dossier. Chaque fichier ci-d
    README** : un README presque vide, en anglais, dont les commentaires disent où coller le bloc
    d'en-tête du produit et le bloc de pied de page (§ 2). Copie-le en `README.md` à la racine du
    dépôt ; le reste s'écrit à la main, selon la norme du README produit (§ 2).
-3. **Ses workflows.** Le workflow de signal et l'étape
-   de CI du contrôle d'un membre, posés tels quels (§ 5, « Le workflow de signal » et « Le contrôle
-   en CI »).
+3. **Ses workflows.** Le workflow de signal, copié tel quel (§ 5, « Le workflow de signal »).
+   Le contrôle d'un membre (§ 5, « Le contrôle en CI ») : un projet sans CI copie
+   [`zurp-check.yml`](zurp-check.yml) (ce dossier) tel quel en
+   `.github/workflows/zurp-check.yml` ; un projet qui a déjà une CI y colle plutôt l'étape de
+   [`member-check.yml`](member-check.yml).
 
 **Ce que le site fait d'une fiche qui se trompe.** Seul ce qu'il ne peut pas publier laisse le
 projet hors du catalogue : une fiche qui n'est pas du YAML lisible, un `name`, une `section` ou un
@@ -182,8 +185,17 @@ entière, dans ses proportions, jamais rognée. Un produit sans affiche — la f
 le fichier qu'elle nomme est absent, hors de `9_Assets/`, d'un format refusé ou illisible — **est
 publié quand même** : le site dessine à sa place une **boîte provisoire** à son nom, aux mêmes
 endroits ; l'en-tête de son README n'en montre aucune (plus haut). Rien n'est à copier dans le dépôt
-en attendant. Le rapport du build du site et le contrôle en CI le signalent, en avertissement. Le jour
-où le dépôt pose son affiche et la nomme, elle remplace la boîte provisoire au build suivant.
+en attendant. Le jour où le dépôt pose son affiche et la nomme, elle remplace la boîte provisoire au
+build suivant.
+
+Le rapport du build du site et le contrôle en CI disent les deux cas, et ne les jugent pas pareil :
+
+- **ne pas nommer d'affiche est permis** : c'est un avis, pas une faute, et rien n'est à corriger ;
+- **nommer une affiche que le site ne peut pas montrer** (absente du dépôt, hors de `9_Assets/`, d'un
+  format refusé ou illisible) **est une faute, à corriger** : pose le fichier, corrige son nom, ou
+  retire le champ `poster:`.
+
+Dans les deux cas, le produit est publié, et le contrôle en CI passe, avec un avertissement.
 
 **L'image du README, facultative.** La fiche peut nommer une autre image pour l'en-tête du README
 (`readmeImage:` de `9_Assets/zurp.yml`), une capture de l'interface du logiciel par exemple :
@@ -372,8 +384,8 @@ fichier de plus de 100 Mo.
 
 Hors de cette arborescence, chaque dépôt produit porte ce que donne ce kit pour ses workflows, posé
 une fois et jamais retouché : le workflow de signal, `.github/workflows/zurp-site.yml` (plus bas, « Le
-workflow de signal »), et la CI qui lance le contrôle d'un membre, `.gitea/workflows/ci.yml`
-(plus bas, « Le contrôle en CI »).
+workflow de signal »), et le contrôle d'un membre : le workflow `.github/workflows/zurp-check.yml`,
+ou une étape de la CI que le projet a déjà (plus bas, « Le contrôle en CI »).
 
 ### Fichiers de carte (`1_Board/`)
 
@@ -601,8 +613,8 @@ category:
 Le site relit ses dépôts produit à chaque déploiement ; un dépôt lui dit qu'il a changé en lui
 envoyant un signal. Copie [`zurp-site.yml`](zurp-site.yml) (ce dossier) **tel quel** en `.github/workflows/zurp-site.yml`
 du dépôt produit, **une seule fois**, et ne l'édite pas : le kit le tient à jour ici. À chaque
-release publiée, dépubliée ou supprimée, et à chaque push sur `main` qui touche ce que le site lit
-du dépôt, il envoie l'événement `zurp-catalog` au dépôt du site,
+release publiée, dépubliée ou supprimée, et à chaque push sur `main` qui touche l'un des chemins
+ci-dessous, il envoie l'événement `zurp-catalog` au dépôt du site,
 [zUrp-SoftWorks/zurp-softworks.github.io](https://github.com/zUrp-SoftWorks/zurp-softworks.github.io), avec le secret de l'organisation `ZURP_SITE_DISPATCH`
 (un jeton autorisé à envoyer un événement à ce dépôt), que le dépôt produit doit pouvoir lire. Le
 workflow de release du § 6 envoie le même signal, avec le même secret.
@@ -623,35 +635,48 @@ des caractères listés) :
 - `.github/workflows/zurp-site.yml`
 - `.gitea/workflows/ci.yml`
 
+Un push qui ne change aucun de ces fichiers n'envoie rien, même s'il change un autre workflow, celui du
+contrôle compris (plus bas, « Le contrôle en CI ») : le site le voit à son déploiement suivant.
+
 ### Le contrôle en CI
 
 Le contrôle d'un membre dit, dans la CI du dépôt produit, ce que le build du site fera de lui : sa
 fiche, son affiche, l'image de son README, son manuel, les natures qu'il déclare et leurs exigences (plus haut, « Les
-natures du projet »), et ses écarts au kit (plus bas, « Ce que le build compare au kit »). Il n'est pas copié dans le dépôt : chaque déploiement du site le publie dans
+natures du projet »), et ses écarts au kit (plus bas, « Ce que le build compare au kit »). Lui-même n'est pas copié dans le dépôt : chaque déploiement du site le publie dans
 [`check/`](check/) (ce dossier), avec la configuration de l'organisation qu'il lit, et la CI les
 récupère à chaque exécution.
 
-Colle l'étape de [`member-check.yml`](member-check.yml) **une seule fois** dans `.gitea/workflows/ci.yml` du
-dépôt produit, sous les `steps:` d'un job qui a récupéré le dépôt (checkout) ; il lui faut `node`.
-Ne modifie pas sa ligne : le build la cherche, telle quelle, dans `.gitea/workflows/ci.yml` (plus bas, « Ce
-que le build compare au kit »).
+**Un projet sans CI** copie [`zurp-check.yml`](zurp-check.yml) (ce dossier) **tel
+quel** en `.github/workflows/zurp-check.yml` du dépôt produit, **une seule fois**. C'est un workflow
+complet : à chaque push et à chaque pull request, il récupère le dépôt, pose Node
+24 et lance le contrôle, sans secret.
+
+**Un projet qui a déjà une CI** y colle plutôt l'étape de [`member-check.yml`](member-check.yml), **une
+seule fois**, dans un workflow de
+`.github/workflows/` ou `.gitea/workflows/`,
+sous les `steps:` d'un job qui a récupéré le dépôt (checkout) ; il lui faut `node` 24 ou plus récent :
 
 ```yaml
 # The check of zUrp-SoftWorks — the step of readme-kit/member-check.yml of zUrp-SoftWorks/.github, pasted ONCE in
-# .gitea/workflows/ci.yml, under the `steps:` of a job that has checked the repository out (it needs node).
+# a workflow of .github/workflows/ or .gitea/workflows/, under the `steps:` of a job that has checked
+# the repository out (it needs node).
 #
 # At each run, it fetches the check of a member (member-check.mjs) and the configuration of zUrp-SoftWorks
 # (zurp-o-matic.yml) from https://raw.githubusercontent.com/zUrp-SoftWorks/.github/HEAD/readme-kit/check/, where each deployment of https://zurp-softworks.github.io/ publishes them,
 # then checks this repository as the build of the site reads it: the step fails when the check finds
 # an error, and passes otherwise. When they cannot be fetched, it warns that NO CHECK RAN, and passes.
 # A change of the rules reaches it within 5 minutes, with nothing to change here. Do not edit the
-# line: the build of the site looks for it, as is, in .gitea/workflows/ci.yml.
+# line: the build of the site looks for it, as is, in the workflows of the repository.
 - name: Check of zUrp-SoftWorks
   run: |
     node --input-type=module -e 'import{mkdtempSync as m,writeFileSync as w}from"node:fs";import{tmpdir as t}from"node:os";import{join as j}from"node:path";import{spawnSync as s}from"node:child_process";const u="https://raw.githubusercontent.com/zUrp-SoftWorks/.github/HEAD/readme-kit/check/",f=["member-check.mjs","zurp-o-matic.yml"],d=m(j(t(),"member-check-"));try{for(const n of f){const r=await fetch(u+n,{signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error("HTTP "+r.status+" for "+u+n);w(j(d,n),Buffer.from(await r.arrayBuffer()))}}catch(e){console.log("::warning title=zurp-o-matic::NO CHECK RAN - the check of the organisation could not be fetched from "+u+" ("+(e.cause?.code??e.cause?.message??e.message)+") - this step passes without it");process.exit(0)}const g=process.env.GITHUB_REPOSITORY;process.exit(s(process.execPath,[j(d,f[0]),"--config",j(d,f[1]),...(g?["--repo",g.split("/").pop()]:[])],{stdio:"inherit"}).status??1)'
 ```
 
-Sa ligne est la même pour tous les dépôts produit, et ne change pas. À chaque exécution, elle
+**La ligne du contrôle** est la même dans le workflow et dans l'étape, la même pour tous les dépôts
+produit, et ne change pas. Ne la modifie pas : le build la cherche, telle quelle, dans les fichiers
+`.yml` et `.yaml` placés directement dans
+`.github/workflows/` ou `.gitea/workflows/`,
+pas dans un sous-dossier (plus bas, « Ce que le build compare au kit »). À chaque exécution, elle
 récupère `member-check.mjs` et `zurp-o-matic.yml` à <https://raw.githubusercontent.com/zUrp-SoftWorks/.github/HEAD/readme-kit/check/> (les fichiers bruts de
 GitHub, jamais son API, sans jeton), puis contrôle le dépôt :
 
@@ -661,9 +686,10 @@ GitHub, jamais son API, sans jeton), puis contrôle le dépôt :
   refusée ;
 - **elle passe** sinon, les avertissements dans son journal : ce que le build publierait sans, ou
   tel qu'écrit (un champ obligatoire absent, un champ mal formé, un champ inconnu, une section ou un
-  statut hors du vocabulaire : « Démarrer un projet »), une affiche ou une image du README absente,
-  illisible ou dont l'extension n'est pas le format de ses octets, une faute de déclaration des natures, une exigence de nature
-  non remplie, à tout statut, aucune nature déclarée, un fichier ou une image du manuel, et les écarts
+  statut hors du vocabulaire : « Démarrer un projet »), aucune affiche nommée, ce qui est permis (§ 2,
+  « L'affiche, facultative »), une affiche ou une image du README absente, illisible ou dont
+  l'extension n'est pas le format de ses octets, une faute de déclaration des natures, une exigence de nature
+  non remplie, à tout statut, aucune nature déclarée, un fichier ou une image du manuel (§ 7), et les écarts
   au kit (plus bas), avec les mots du rapport du build. Quand il ne peut pas lire un fichier du kit
   qu'il compare, il le dit (`kit comparison not run`, en le nommant) et contrôle le reste. Un dépôt
   sans `9_Assets/zurp.yml` n'est pas un membre : le contrôle le dit en une ligne, et passe ;
@@ -687,13 +713,14 @@ et ne fait jamais échouer le build : le produit est publié quand même. Les é
 - de même pour le bloc de pied de page (§ 2) ;
 - `.github/workflows/zurp-site.yml` absent, ou différent de [`zurp-site.yml`](zurp-site.yml) (plus haut, « Le workflow de
   signal ») ;
-- `.gitea/workflows/ci.yml` absent, ou sans la ligne de [`member-check.yml`](member-check.yml) (plus haut,
-  « Le contrôle en CI »).
+- la ligne du contrôle, absente de tous les fichiers `.yml` et `.yaml` placés directement dans
+  `.github/workflows/` ou `.gitea/workflows/` (plus haut, « Le contrôle en CI »).
 
-Tout est comparé tel quel : une différence est un écart, même dans un commentaire, même une fin de
-ligne. Recolle le bloc, ou recopie le workflow. Le contrôle en CI du dépôt dit les mêmes écarts, avec
-les mêmes mots, en avertissement (plus haut, « Le contrôle en CI ») : inutile d'attendre le rapport
-du site pour les voir.
+Le bloc d'en-tête, le bloc de pied de page et le workflow de signal sont comparés
+tels quels : une différence est un écart, même dans un commentaire, même une fin de ligne. Du workflow du
+contrôle copié dans le dépôt, seule la ligne du contrôle est comparée, pas le reste. Recolle le bloc ou
+l'étape, ou recopie le workflow. Le contrôle en CI du dépôt dit les mêmes écarts, avec les mêmes mots, en
+avertissement (plus haut, « Le contrôle en CI ») : inutile d'attendre le rapport du site pour les voir.
 
 ## 6. Publier un logiciel
 
@@ -840,12 +867,16 @@ de chacun sont servies.
 ### Les images
 
 - **Relatives au fichier `.md`** (`![légende](images/vue.png)`, depuis `9_Assets/manual/`), et
-  **seulement sous `9_Assets/`** : une image ailleurs dans le dépôt, ou en ligne, n'est pas affichée.
+  **seulement sous `9_Assets/`**.
 - **PNG, JPEG, WebP ou AVIF.** Le site les décode et les sert lui-même, réencodées en WebP : aucune
   image de plus de 600 Ko dans le site construit. Une source plus lourde passe, mais elle alourdit le
   dépôt : vise moins de 1 Mo, 1600 px de large au plus (le site ne sert pas plus large).
-- **Une image absente, hors de `9_Assets/` ou illisible n'est pas affichée**, et elle est signalée.
-  Un lien qui ne contenait qu'elle (`[![vue](vue.png)](page.md)`) ne l'est pas non plus. Le reste du manuel est publié.
+- **Une image est écartée dans cinq cas** : absente du dépôt (un chemin faux, un fichier pas poussé) ;
+  hors de `9_Assets/` ; donnée par une adresse en ligne (`https://…`, un badge par exemple) ; d'un autre
+  format que ces quatre (`.svg`, `.gif`…) ; illisible (un fichier abîmé, ou qui n'est pas une image).
+  Elle n'est pas affichée, ni un lien qui ne contenait qu'elle (`[![vue](vue.png)](page.md)`). Elle est
+  signalée avec le fichier du manuel qui l'appelle, le reste du manuel est publié, et le contrôle en CI
+  passe, avec un avertissement.
 - **Seules les images d'un fichier d'un onglet sont servies**, dans toutes ses langues : une image
   du dossier qu'aucun fichier d'un onglet n'affiche n'est pas publiée.
 
@@ -891,7 +922,8 @@ en nommant le dépôt et le fichier :
 
 - un fichier hors vocabulaire : un `.md` de `9_Assets/manual/` dont le nom n'est pas celui d'un
   onglet (voir « Demander un onglet ») ;
-- une image écartée : absente, hors de `9_Assets/`, d'un autre format ou illisible ;
+- une image écartée : absente, hors de `9_Assets/`, en ligne, d'un autre format ou illisible
+  (« Les images ») ;
 - un titre de niveau 1 (`# …`) ;
 - un lien vers une ancre qui n'existe pas (`#…`), nommée ;
 - un lien vers une section que le fichier visé n'a pas (`usage.en.md#…`), avec ce fichier et la section ;
