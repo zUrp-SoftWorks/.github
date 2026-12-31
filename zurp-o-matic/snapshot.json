@@ -29,7 +29,28 @@
       "repoFiles": {
         "LICENSE-HARDWARE": null
       },
-      "manual": null,
+      "manual": {
+        "tabs": [
+          {
+            "id": "overview",
+            "files": [
+              {
+                "lang": "en",
+                "file": "9_Assets/manual/overview.en.md",
+                "markdown": "## From frame to stack\n\nFor each frame, the pixels stay integers all the way:\n\n1. **Calibrate**: subtract the dark, or else the bias; divide by the flat.\n2. **Hot pixels**: replaced from their neighbours of the same colour.\n3. **Debayer**: Malvar (full resolution) or superpixel (4 photosites make 1 pixel).\n4. **Measure the sky**: its level and its noise.\n5. **Find the stars**: whatever rises above 6 times the noise, 1,000 at most, recentred.\n6. **Align** to the reference: at least 25 stars in common and at most half a pixel of error, or the frame is rejected. Rotation, scale, and perspective if the stars prove it.\n7. **Normalise**: brightness, sky level and sky gradient are all matched to those of a single frame.\n8. **Weight** by noise and brightness: a frame shot through haze or moonlight counts for less.\n9. **Register**: each pixel of the stack is drawn from 16 pixels of the frame, each colour in its true place.\n10. **Reject**, pixel by pixel, whatever strays more than 3 sigma; the first 15 frames are judged together.\n11. **Stack**: the weighted mean.\n\nOn the side, without touching the stack: the width of the stars, and the position in the sky, solved once.\n\n## From stack to image\n\nThe stack never changes: all of this happens on a copy. The interface is in French; the controls are given in brackets by their on-screen names, with a translation.\n\n1. **Downsize** to the screen; not for the saved image.\n2. **Remove the gradient**: a smooth surface that passes beneath the nebulae.\n3. **Soften the edges**, where few frames overlap.\n4. **Remove the diffraction spikes**, and set them aside.\n5. **Remove the stars** listed in the Gaia catalogue; the hole is filled with the light around it. Whatever Gaia does not know stays: a supernova, for instance.\n6. **Calm the grain**, on the starless image (*Lissage*: smoothing).\n7. **Set the colours**: a Sun-like star turns white.\n8. **Redraw the stars**, fine, with the brightness and colour given by Gaia (*Étoiles*: stars; *Étoiles faibles*: faint stars; *Aigrettes*: diffraction spikes).\n9. **Hold back small bright objects**: a small planetary nebula does not burn out to white.\n10. **Relief**: dark lanes and ridges (*Relief*: relief).\n11. **Stretch**: a curve set from the image itself (*Ciel*: sky brightness; *Couleur*: colour).\n12. **Set the black point** (*Noir*: black).\n",
+                "images": []
+              },
+              {
+                "lang": "fr",
+                "file": "9_Assets/manual/overview.fr.md",
+                "markdown": "## De la brute à la pile\n\nPour chaque brute, les pixels restent en nombres entiers :\n\n1. **Calibrer** : ôter le dark, sinon l'offset ; diviser par le flat.\n2. **Pixels chauds** : remplacés d'après leurs voisins de même couleur.\n3. **Dématricer** : Malvar (pleine résolution) ou superpixel (4 points font 1 pixel).\n4. **Mesurer le ciel** : son niveau et son bruit.\n5. **Repérer les étoiles** : ce qui dépasse 6 fois le bruit, 1 000 au plus, recentrées.\n6. **Aligner** sur la référence : 25 étoiles communes au moins, un demi-pixel d'erreur au plus, sinon la brute est refusée. Rotation, échelle, et perspective si les étoiles la prouvent.\n7. **Normaliser** : l'éclat, le niveau du ciel et sa pente sont ramenés à ceux d'une même brute.\n8. **Peser** d'après le bruit et l'éclat : voilée ou sous la lune, une brute compte moins.\n9. **Recaler** : chaque pixel de la pile est tiré de 16 pixels de la brute, chaque couleur à sa vraie place.\n10. **Rejeter**, pixel par pixel, ce qui s'écarte de plus de 3 sigmas ; les 15 premières brutes se jugent ensemble.\n11. **Empiler** : la moyenne pesée.\n\nÀ côté, sans toucher à la pile : la largeur des étoiles, et la position dans le ciel, cherchée une fois.\n\n## De la pile à l'image\n\nLa pile ne change jamais, on travaille sur une copie. Entre parenthèses, les réglages à l'écran.\n\n1. **Réduire** à la taille de l'écran ; pas pour l'image enregistrée.\n2. **Ôter le dégradé** : une surface lisse, qui passe sous les nébuleuses.\n3. **Adoucir les bords**, là où peu de brutes passent.\n4. **Ôter les aigrettes**, mises de côté.\n5. **Ôter les étoiles** que le catalogue Gaia connaît ; le trou se remplit avec la lumière autour. Ce qu'il ne connaît pas reste : une supernova, par exemple.\n6. **Calmer** le grain, sur l'image sans étoiles (*Lissage*).\n7. **Régler les couleurs** : une étoile comme le Soleil devient blanche.\n8. **Redessiner les étoiles**, fines, avec l'éclat et la couleur de Gaia (*Étoiles*, *Étoiles faibles*, *Aigrettes*).\n9. **Retenir les petits objets vifs** : une petite nébuleuse planétaire ne vire pas au blanc.\n10. **Relief** : veines sombres et crêtes (*Relief*).\n11. **Étirer** : une courbe réglée d'après l'image elle-même (*Ciel*, *Couleur*).\n12. **Poser le noir** (*Noir*).\n",
+                "images": []
+              }
+            ]
+          }
+        ],
+        "images": []
+      },
       "posterPath": "9_Assets/boite-starminator.webp",
       "posterFile": "starminator.webp",
       "readmeImagePath": "9_Assets/capture-m42.webp"
