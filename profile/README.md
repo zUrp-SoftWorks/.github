@@ -28,7 +28,7 @@ Rewritten from scratch. Again.
 
 <table>
 <tr>
-<td width="112"><a href="https://zurp-softworks.github.io/starminator/"><img src="https://zurp-softworks.github.io/brand/shelf/starminator.webp" alt="Starminator box" width="100"></a></td>
+<td width="112"><a href="https://zurp-softworks.github.io/starminator/"><img src="https://zurp-softworks.github.io/brand/icons/starminator.webp" alt="Starminator icon" width="100"></a></td>
 <td><b><a href="https://zurp-softworks.github.io/starminator/">Starminator</a></b> — I'll be stack. <a href="https://github.com/zUrp-SoftWorks/starminator"><img src="https://img.shields.io/badge/-GitHub-181717?logo=github" alt="GitHub repository"></a></td>
 </tr>
 </table>
