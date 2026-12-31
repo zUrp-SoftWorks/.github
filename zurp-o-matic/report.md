@@ -10,3 +10,11 @@ Comparison: with the snapshot published (zUrp-SoftWorks/.github, zurp-o-matic/sn
 | --- | --- | --- | --- | --- | --- |
 | Starminator | `starminator` | repository starminator | https://github.com/zUrp-SoftWorks/starminator | no release artifact | no manual |
 
+## Members against the README kit
+
+1 member(s) checked against the README kit — the header and the footer blocks of their README.md, their signal workflow against readme-kit/zurp-site.yml, and their CI for the line of the check of readme-kit/member-check.yml: 1 notice(s), nothing left out of the publication.
+
+### Members out of step with the README kit (the product is published)
+
+- repository starminator, README.md: its header block differs from readme-kit/repos/starminator.md of the README kit — paste it again, as is
+

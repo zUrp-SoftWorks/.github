@@ -1,7 +1,7 @@
 # Kit README — mode d'emploi
 
 **Date** : 2026-10-03
-**Dernière révision** : 2026-12-30
+**Dernière révision** : 2026-12-31
 **Statut** : généré par `zurp-o-matic/readme-kit.mjs` (dépôt du site) à chaque déploiement — ne pas éditer à la main
 **Référencé par** : `.github/workflows/deploy.yml` du site (job `org-readme`), `readme-kit/README.md` du site
 
@@ -140,8 +140,9 @@ de son dépôt, **une seule fois**. Le bloc va du commentaire `<!-- zurp-readme-
 `<!-- zurp-readme-header:end -->`, tous deux inclus. Il ne contient que des adresses, dont le contenu est tenu à
 jour ailleurs : l'image est un fichier du dépôt, les badges suivent **seuls** quand le site se
 reconstruit (release publiée dans un dépôt, `9_Assets/` modifié). Ne le modifie pas, et ne le recolle
-que dans le cas ci-dessous. Le texte du README (titre, présentation, documentation) s'écrit à la main
-sous le bloc, comme dans tout dépôt.
+que dans les deux cas dits plus bas : l'image qu'il montre change (« Quand recoller l'en-tête »), ou il
+date d'avant cette version (« Un bloc collé avant cette version »). Le texte du README (titre,
+présentation, documentation) s'écrit à la main sous le bloc, comme dans tout dépôt.
 
 **Quand recoller l'en-tête.** Un bloc à jour (« Un bloc collé avant cette version », plus bas) ne se
 recolle que dans un cas : l'image qu'il montre n'est plus le même fichier, car il en porte le chemin.
@@ -149,17 +150,18 @@ recolle que dans un cas : l'image qu'il montre n'est plus le même fichier, car 
 `readmeImage:`, `poster:`. Pousse d'abord la fiche et l'image : `repos/<produit>.md` suit au
 déploiement suivant du site ; copie-le alors à la place de l'ancien bloc. Tant que l'ancien y est,
 l'écart est signalé, sans rien bloquer (§ 5, « Ce que le build compare au kit »). C'est l'exception
-au « never again » que dit le commentaire d'ouverture du bloc. Une nouvelle version de l'image sous
-le même nom ne demande rien.
+au « never again » que dit le commentaire d'ouverture du bloc, avec la mise à jour d'un bloc collé
+avant cette version. Une nouvelle version de l'image sous le même nom ne demande rien.
 
 Le bloc porte, dans l'ordre :
 
 - **L'image du README**, quand la fiche en nomme une (`readmeImage:`, plus bas), large de 800 px, à
   la place de l'affiche ; **sinon l'affiche** du produit, `9_Assets/<produit>.webp` du dépôt lui-même
   (le fichier que nomme `poster:`), large de 420 px. L'une comme l'autre est en chemin relatif : elle
-  s'affiche aussi dans un clone hors ligne ; et elle mène à la page du produit sur le site. **Un
-  produit publié sans affiche n'en a pas dans son bloc**, qui commence au badge de statut s'il n'a pas
-  non plus d'image du README.
+  s'affiche aussi dans un clone hors ligne. Un clic ne mène pas au même endroit : **l'image du README
+  ouvre son fichier, en grand**, tel qu'il est sur la branche par défaut du dépôt ; **l'affiche mène à
+  la page du produit** sur le site. **Un produit publié sans affiche n'en a pas dans son bloc**, qui
+  commence au badge de statut s'il n'a pas non plus d'image du README.
 - **Le badge de statut**, dessiné par shields.io depuis `https://zurp-softworks.github.io/brand/status/<produit>.json`, que le site réécrit à
   chaque build : le statut du produit et, s'il en a une, le tag de sa dernière release.
 - **Le badge de licence logicielle**, `https://zurp-softworks.github.io/brand/badges/<produit>/software.svg`, dessiné par le site à chaque build :
@@ -215,10 +217,18 @@ revient à l'affiche**, ou à aucune image si le produit n'a pas d'affiche, et l
 site et le contrôle en CI le signalent, en avertissement. Ajouter, changer ou retirer ce champ demande
 de **recoller l'en-tête** (« Quand recoller l'en-tête », plus haut).
 
-**Un bloc collé avant cette version** (affiche et badge de statut seulement, ou avec l'ancien badge
-de licence de GitHub, `![licence](https://img.shields.io/github/license/…)`) : **recolle-le une
-fois**, marqueurs compris, pour recevoir les deux badges de licence. Un dépôt qui porte encore un
-ancien en-tête (nom, slogan, badges de licence, phrase de licence) : remplace-le de même par ce bloc.
+**Un bloc collé avant cette version** est à **recoller une fois**, marqueurs compris, dans deux cas :
+
+- **il montre une image du README** (`readmeImage:`), et un clic sur elle mène à la page du produit :
+  le bloc recollé ouvre l'image en grand. Tant qu'il ne l'est pas, l'écart est signalé, sans rien
+  bloquer, même si l'image est la bonne et que personne n'a retouché le bloc ;
+- **il n'a pas les deux badges de licence** (affiche et badge de statut seulement, ou avec l'ancien
+  badge de licence de GitHub, `![licence](https://img.shields.io/github/license/…)`) : le bloc recollé
+  les porte.
+
+Un bloc qui a ces deux badges et montre l'affiche, ou aucune image, n'a pas changé : cette version ne
+lui demande rien. Un dépôt qui porte encore un ancien en-tête (nom, slogan, badges de licence, phrase
+de licence) : remplace-le de même par ce bloc.
 
 **Le pied de page**, le même pour tous les produits. Copie le bloc de `footer.md` (ce dossier :
 [`zUrp-SoftWorks/.github` → `readme-kit/footer.md`](https://github.com/zUrp-SoftWorks/.github/blob/main/readme-kit/footer.md))
@@ -709,7 +719,8 @@ déploiement du site (onglet **Actions**). **Un écart n'empêche jamais la publ
 et ne fait jamais échouer le build : le produit est publié quand même. Les écarts :
 
 - `README.md` absent, ou sans le bloc d'en-tête de son produit (§ 2), ou avec ce bloc retouché, ou
-  resté à l'image d'avant (§ 2, « Quand recoller l'en-tête ») ;
+  resté à l'image d'avant (§ 2, « Quand recoller l'en-tête »), ou collé avant cette version (§ 2, « Un
+  bloc collé avant cette version ») ;
 - de même pour le bloc de pied de page (§ 2) ;
 - `.github/workflows/zurp-site.yml` absent, ou différent de [`zurp-site.yml`](zurp-site.yml) (plus haut, « Le workflow de
   signal ») ;
