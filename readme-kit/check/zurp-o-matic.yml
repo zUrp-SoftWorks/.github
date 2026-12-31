@@ -71,7 +71,9 @@ readmeKit:
 # holds for the two expected ones): only the engine's required fields keep a product out. A page, a
 # shelf label, a social card and a row of the projects table show the fields a sheet writes and nothing
 # in place of one it does not — no tagline, no category, no slogan; a poster without `posterAlt`
-# is named by the product's name; the page's meta description falls back to the site's.
+# is named by the product's name; the page's meta description falls back to the site's. The slogan is
+# said on the plate of the product put forward, on the home page, and on the social card, not on the
+# product's page.
 # The optional ones stay declared, so that a member's sheet that writes them gets no notice of a
 # field ignored.
 #

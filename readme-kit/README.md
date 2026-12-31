@@ -576,6 +576,14 @@ sans protocole, des conditions incomplètes ou un `illustrative` qui n'est ni `t
 et le rapport du catalogue (résumé du job `build` du déploiement du site, onglet **Actions**) les
 nomme, avec le dépôt et le champ. Le reste de la fiche est publié.
 
+### Le slogan, facultatif
+
+`slogan`, une phrase courte, paraît à deux endroits, et nulle part ailleurs : sur la plaque du produit mis en
+avant, à l'accueil du site, entre sa catégorie et le bouton qui mène à sa page, dans la langue du lecteur ;
+et sur la carte d'aperçu du dépôt (§ 3), qui ne change pas avec le lecteur : en anglais, sinon dans la
+première langue écrite. La page du produit ne le montre pas. Un seul produit est mis en avant à la fois : le
+slogan des autres n'est que sur leur carte. Sans slogan, rien n'est affiché à sa place.
+
 ### Une fiche en plusieurs langues
 
 Chaque champ de la fiche propre à l'organisation — `tagline`, `slogan`, `category`, `description`,
