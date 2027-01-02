@@ -1,7 +1,7 @@
 # Kit README — mode d'emploi
 
 **Date** : 2026-10-03
-**Dernière révision** : 2027-01-01
+**Dernière révision** : 2027-01-02
 **Statut** : généré par `zurp-o-matic/readme-kit.mjs` (dépôt du site) à chaque déploiement — ne pas éditer à la main
 **Référencé par** : `.github/workflows/deploy.yml` du site (job `org-readme`), `readme-kit/README.md` du site
 
@@ -127,11 +127,12 @@ fin, Contents en lecture-écriture sur le seul dépôt `.github`). S'il échoue,
 jeton : expiré, pas encore approuvé par l'organisation, ou branche protégée dans `.github`. Le
 site, lui, est déjà déployé à ce moment-là.
 
-**Où mènent les liens.** Dans la liste des projets, la miniature et le nom mènent tous deux à la page
-du produit sur le site (`https://zurp-softworks.github.io/<produit>/`). La miniature est l'icône du produit quand sa
+**Où mènent les liens.** Dans la liste des projets, la miniature et le nom mènent tous deux au dépôt du
+produit sur GitHub. La miniature est l'icône du produit quand sa
 fiche en nomme une (`icon:`, § 2, « L'icône, facultative »), sinon son affiche (§ 2) ; un produit sans
-icône ni affiche n'en a pas. Le petit badge **GitHub** placé en fin de ligne (après
-l'accroche, quand le produit en a une), et lui seul, mène au dépôt du produit. Dans une section, le produit dont la release
+icône ni affiche n'en a pas. Le petit badge **Website** placé en fin de ligne (après
+l'accroche, quand le produit en a une), et lui seul, mène à la page du produit sur le site
+(`https://zurp-softworks.github.io/<produit>/`). Dans une section, le produit dont la release
 est la plus récente vient en tête ; les produits sans release suivent, par ordre alphabétique.
 
 ## 2. En-tête et pied de page de README de chaque produit
@@ -220,7 +221,7 @@ de **recoller l'en-tête** (« Quand recoller l'en-tête », plus haut).
 
 **L'icône, facultative.** La fiche peut nommer une icône (`icon:` de `9_Assets/zurp.yml`) : la liste des
 projets du README de l'organisation la montre **à la place de l'affiche**, large de 100 px, avec le même
-lien vers la page du produit. Une boîte détaillée se lit mal à cette taille ; une icône est faite pour elle.
+lien vers le dépôt du produit. Une boîte détaillée se lit mal à cette taille ; une icône est faite pour elle.
 Elle n'est que là : l'accueil, la page du produit, la carte d'aperçu et l'en-tête du README du produit ne
 la montrent pas.
 
