@@ -26,6 +26,9 @@ status:
 # readmeImage — optional; text: the image the header of its README shows in place of the poster, by its path in `9_Assets/`, a file of one of the formats of the poster.
 # readmeImage:
 
+# icon — optional; text: the image the organisation README shows in its table of projects in place of the poster, by its path in `9_Assets/`, a file of one of the formats of the poster.
+# icon:
+
 # kinds — optional; list of text: the natures of the project, each one of `hardware`, `firmware`, `software`, `web`, `custom` — an empty list declares none.
 # kinds:
 
@@ -55,9 +58,6 @@ category:
 
 # posterAlt — optional; text.
 # posterAlt:
-
-# icon — optional; text: the image the organisation README shows in its list of projects in place of the poster, by its path in `9_Assets/`, a file of one of the formats of the poster — written once, never by language.
-# icon:
 
 # accent — optional; text: a #rrggbb colour — it matches the regular expression `^#[0-9a-fA-F]{6}$`.
 # accent:

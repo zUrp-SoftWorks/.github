@@ -24311,8 +24311,8 @@ import { dirname as dirname2, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath as fileURLToPath2 } from "node:url";
 
 // zurp-o-matic/catalog/fields.mjs
-var BASE_SHEET_FIELDS = ["name", "section", "status", "poster", "readmeImage", "kinds", "custom", "url", "docs"];
-var IMAGE_FIELDS = Object.freeze({ poster: "posterPath", readmeImage: "readmeImagePath" });
+var BASE_SHEET_FIELDS = ["name", "section", "status", "poster", "readmeImage", "icon", "kinds", "custom", "url", "docs"];
+var IMAGE_FIELDS = Object.freeze({ poster: "posterPath", readmeImage: "readmeImagePath", icon: "iconPath" });
 var DEDUCED = {
   slug: "the slug is the repository name in lower case",
   origin: "the origin is the repository the sheet is read from",
@@ -24325,6 +24325,8 @@ var DEDUCED = {
   posterPath: "the poster is the file named by `poster`",
   posterFile: "the poster is the file named by `poster`",
   readmeImagePath: "the image of the README header is the file named by `readmeImage`",
+  iconPath: "the icon is the file named by `icon`",
+  iconFile: "the icon is the file named by `icon`",
   version: "the version is the tag of the latest GitHub release",
   order: "the order inside a section is the engine's default (the release dates, then the names) or the one the organisation's interpretation declares (`compareInSection`)"
 };
@@ -24367,6 +24369,7 @@ var KINDS = Object.freeze({
   "poster-left-out": "partial",
   "poster-undeclared": "notice",
   "readme-image-left-out": "partial",
+  "icon-left-out": "partial",
   "sheet-field-missing": "partial",
   "sheet-field-ignored": "notice",
   "sheet-off-vocabulary": "notice",
@@ -24382,8 +24385,8 @@ var KINDS = Object.freeze({
   "nature-unmet": "notice",
   "nature-unmet-blocking": "notice"
 });
-var STRICT_KINDS = Object.freeze(["product-skipped", "sheet-field-left-out", "sheet-field-missing", "sheet-off-vocabulary", "poster-left-out", "readme-image-left-out", "release-ignored", "org-left-out", "manual-left-out"]);
-var SHEET_KINDS = Object.freeze(["sheet-field-left-out", "sheet-field-missing", "poster-left-out", "poster-undeclared", "readme-image-left-out", "sheet-field-ignored", "sheet-off-vocabulary"]);
+var STRICT_KINDS = Object.freeze(["product-skipped", "sheet-field-left-out", "sheet-field-missing", "sheet-off-vocabulary", "poster-left-out", "readme-image-left-out", "icon-left-out", "release-ignored", "org-left-out", "manual-left-out"]);
+var SHEET_KINDS = Object.freeze(["sheet-field-left-out", "sheet-field-missing", "poster-left-out", "poster-undeclared", "readme-image-left-out", "icon-left-out", "sheet-field-ignored", "sheet-off-vocabulary"]);
 var NATURE_KINDS = Object.freeze(["nature-notice", "nature-unmet", "nature-unmet-blocking"]);
 var ORGANISATION_KINDS = Object.freeze(["org-left-out", "org-notice"]);
 function problem(kind, { repo, release = null, file: file2 = null, field = null, message }) {
@@ -25362,6 +25365,7 @@ function sheetShape({ members: { assets }, sheetFields }) {
     status: fieldSchema({ type: "text" }),
     poster: imageSchema(assets).optional(),
     readmeImage: imageSchema(assets).optional(),
+    icon: imageSchema(assets).optional(),
     kinds: kindsSchema(),
     // The label of the nature `custom` (natures.mjs): a non-empty text — written empty, it is ill-typed.
     custom: z2.string({ error: "must be a non-empty text (the label of the nature custom)" }).trim().min(1, { error: "must be a non-empty text (the label of the nature custom)" }).optional(),
@@ -25475,6 +25479,7 @@ async function readSheetImage(backend, repo, { sheet, leftOut, assets }, field) 
   const bad = await sheetImageProblem(bytes);
   return bad ? { ...none, missing: `${path} ${bad}` } : { path, bytes, missing: null };
 }
+var imageFile = (slug, path) => path === null ? null : `${slug}${path.match(POSTER_EXT)[0].toLowerCase()}`;
 async function readRepoProducts(backend, { config: config2 }) {
   const { assets, sheet: sheetPath } = config2.members;
   const interpretation = await loadInterpretation(config2);
@@ -25510,7 +25515,8 @@ async function readRepoProducts(backend, { config: config2 }) {
     const poster = await readSheetImage(backend, repoName2, { sheet, leftOut, assets }, "poster");
     const [posterKind, posterMissing] = isSheet(sheet) && sheet.poster === void 0 ? ["poster-undeclared", "none declared"] : ["poster-left-out", poster.missing];
     const readmeImage = await readSheetImage(backend, repoName2, { sheet, leftOut, assets }, "readmeImage");
-    for (const [field, { path, bytes }] of Object.entries({ poster, readmeImage })) {
+    const icon = await readSheetImage(backend, repoName2, { sheet, leftOut, assets }, "icon");
+    for (const [field, { path, bytes }] of Object.entries({ poster, readmeImage, icon })) {
       if (path !== null) images.push({ repo: repoName2, field, path, bytes });
     }
     if (own2.length) {
@@ -25526,6 +25532,9 @@ async function readRepoProducts(backend, { config: config2 }) {
     if (readmeImage.missing !== null) {
       const shown = poster.path === null ? "no image" : "the poster";
       problems.push(problem("readme-image-left-out", { repo: repoName2, file: sheetPath, field: "readmeImage", message: `${where}: field \`readmeImage\`: ${readmeImage.missing} \u2014 the product is published without it, the header of its README shows ${shown}` }));
+    }
+    if (icon.missing !== null) {
+      problems.push(problem("icon-left-out", { repo: repoName2, file: sheetPath, field: "icon", message: `${where}: field \`icon\`: ${icon.missing} \u2014 the product is published without an icon` }));
     }
     const ignored = [];
     const releases = await backend.listReleases(repoName2);
@@ -25552,11 +25561,13 @@ async function readRepoProducts(backend, { config: config2 }) {
       // README header shows, relative to the repository's root. Null without a poster: a poster read
       // and decoded, or none, never a path to a file the product does not carry.
       posterPath: poster.path,
-      // Named after the slug, not after the sheet's file: Astro names the optimised variants after
-      // the source file (_astro/<name>.<hash>.webp). Null without a poster.
-      posterFile: poster.path === null ? null : `${slug}${poster.path.match(POSTER_EXT)[0].toLowerCase()}`,
+      // Its file beside the snapshot. Null without a poster.
+      posterFile: imageFile(slug, poster.path),
       // The image of the README header, in place of the poster there: its path, or null, the same.
-      readmeImagePath: readmeImage.path
+      readmeImagePath: readmeImage.path,
+      // The icon: its path and its file beside the snapshot, or null both, as the poster's.
+      iconPath: icon.path,
+      iconFile: imageFile(slug, icon.path)
     };
     if (interpretation) {
       const bytes = (sha2563) => {
@@ -25579,6 +25590,7 @@ async function readRepoProducts(backend, { config: config2 }) {
     products.push({
       ...product,
       posterBytes: poster.bytes,
+      iconBytes: icon.bytes,
       // sha256 → bytes of each artifact downloaded: written beside the snapshot, never in it.
       artifactFiles,
       // local file name → original bytes of each image of the manual: written beside the snapshot, never in it.

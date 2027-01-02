@@ -1,5 +1,5 @@
 {
-  "contract": 15,
+  "contract": 16,
   "source": "github",
   "org": "zUrp-SoftWorks",
   "read": "GitHub (zUrp-SoftWorks, authenticated)",
@@ -23,7 +23,6 @@
         "en": "Retro “STARMINATOR” software box by zUrp SoftWorks, with worn edges, illustrated with a red nebula and a vintage computer",
         "fr": "Boîte de logiciel rétro « STARMINATOR » de zUrp SoftWorks, aux bords usés, illustrée d'une nébuleuse rouge et d'un ordinateur ancien"
       },
-      "icon": "icone-starminator.webp",
       "repo": "https://github.com/zUrp-SoftWorks/starminator",
       "release": null,
       "license": {
@@ -58,14 +57,26 @@
       },
       "posterPath": "9_Assets/boite-starminator.webp",
       "posterFile": "starminator.webp",
-      "readmeImagePath": "9_Assets/capture-m42.webp"
+      "readmeImagePath": "9_Assets/capture-m42.webp",
+      "iconPath": "9_Assets/icone-starminator.webp",
+      "iconFile": "starminator.webp"
     }
   ],
-  "problems": [],
+  "problems": [
+    {
+      "kind": "comparison-impossible",
+      "severity": "notice",
+      "repo": ".github",
+      "release": null,
+      "file": "zurp-o-matic/snapshot.json",
+      "field": null,
+      "message": "the snapshot published (zUrp-SoftWorks/.github, zurp-o-matic/snapshot.json): a catalog snapshot of contract 15, this engine compares contract 16 only — comparison impossible, nothing compared"
+    }
+  ],
   "comparison": {
     "repo": "zUrp-SoftWorks/.github",
     "file": "zurp-o-matic/snapshot.json",
-    "state": "compared",
-    "products": 1
+    "state": "impossible",
+    "products": null
   }
 }
